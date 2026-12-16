@@ -1,0 +1,29 @@
+# MySQL 8.4 cho demo: user root, mật khẩu rỗng, cổng 3306
+# Chạy:   docker compose up -d
+# Dừng:   docker compose down        (giữ dữ liệu)
+# Xóa sạch dữ liệu: docker compose down -v
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: matching-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ALLOW_EMPTY_PASSWORD: "yes"   # root không có mật khẩu (chỉ dùng cho môi trường học tập)
+      MYSQL_ROOT_HOST: "%"                # cho phép root kết nối từ máy host (IntelliJ, DBeaver)
+      MYSQL_DATABASE: matching_db         # tạo sẵn database
+      TZ: Asia/Ho_Chi_Minh
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  mysql_data:
