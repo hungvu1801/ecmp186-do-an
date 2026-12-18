@@ -1,0 +1,336 @@
+/* Discover — Dark Mode frame (The Ethereal Atrium) */
+
+body.discover {
+  background-color: #0c0e12;
+  background-image:
+    radial-gradient(ellipse 141% 141% at 0% 0%, rgba(144, 0, 40, .4), transparent 50%),
+    radial-gradient(ellipse 141% 141% at 100% 0%, rgba(112, 0, 164, .4), transparent 50%),
+    radial-gradient(ellipse 141% 141% at 100% 100%, rgba(0, 77, 103, .4), transparent 50%),
+    radial-gradient(ellipse 141% 141% at 0% 100%, rgba(105, 0, 5, .4), transparent 50%),
+    radial-gradient(ellipse 71% 71% at 50% 50%, #14161c, transparent 100%);
+  background-attachment: fixed;
+}
+
+.atrium {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  height: 64px;
+  padding: 0 48px;
+  background: rgba(0, 0, 0, .4);
+  border-bottom: 1px solid rgba(255, 255, 255, .05);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, .25);
+  backdrop-filter: blur(20px);
+}
+
+.atrium-brand {
+  justify-self: start;
+  font-family: "Plus Jakarta Sans", var(--font);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 28px;
+  letter-spacing: -0.4px;
+  background: linear-gradient(90deg, #ff7480, #f7d8ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.atrium-nav {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.atrium-nav a {
+  position: relative;
+  padding-bottom: 6px;
+  color: #c4c6cf;
+  font-family: "Plus Jakarta Sans", var(--font);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  letter-spacing: -0.4px;
+}
+
+.atrium-nav a.is-active {
+  color: #ff7480;
+  font-weight: 600;
+}
+
+.atrium-nav a.is-active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-bottom: 2px solid #ff7480;
+}
+
+.atrium-tools {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.atrium-icon {
+  display: grid;
+  place-items: center;
+  padding: 6px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.atrium-icon img,
+.discover-distance img,
+.discover-id h1 img,
+.discover-orb img {
+  display: block;
+  max-width: none;
+}
+
+.atrium-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, .1);
+  background: #282a2f;
+  object-fit: cover;
+}
+
+.stage-discover {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  min-height: calc(100vh - 64px);
+}
+
+.discover-canvas {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.discover-card {
+  position: relative;
+  width: 500px;
+  max-width: 100%;
+  height: 750px;
+  max-height: 750px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, .05);
+  border-radius: 24px;
+  background: #06080b;
+  box-shadow: 0 0 80px rgba(0, 0, 0, .6);
+}
+
+.discover-photo {
+  position: absolute;
+  inset: 0;
+  opacity: .9;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.discover-photo img {
+  position: absolute;
+  top: 0;
+  left: -25.1%;
+  width: 150.2%;
+  height: 100%;
+  max-width: none;
+}
+
+.discover-distance {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 9px 17px;
+  border: 1px solid rgba(255, 255, 255, .1);
+  border-radius: 999px;
+  background: rgba(0, 0, 0, .6);
+  color: #fff;
+  font-family: Inter, var(--font);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 15px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  backdrop-filter: blur(12px);
+}
+
+.discover-badge {
+  position: absolute;
+  top: 32px;
+  z-index: 2;
+  margin: 0;
+  padding: 10px 26px;
+  border: 2px solid transparent;
+  border-radius: 48px;
+  opacity: 0;
+  font-family: "Plus Jakarta Sans", var(--font);
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 32px;
+  letter-spacing: 2.4px;
+  text-transform: uppercase;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, .3);
+}
+
+.discover-badge-nope {
+  left: 28px;
+  color: #f87171;
+  border-color: rgba(239, 68, 68, .3);
+  background: linear-gradient(134deg, rgba(239, 68, 68, .2), rgba(239, 68, 68, .05));
+  transform: rotate(-12deg);
+}
+
+.discover-badge-like {
+  right: 28px;
+  color: #4ade80;
+  border-color: rgba(34, 197, 94, .3);
+  background: linear-gradient(134deg, rgba(34, 197, 94, .2), rgba(34, 197, 94, .05));
+  transform: rotate(12deg);
+}
+
+.discover-glass {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 25px;
+  border: 1px solid rgba(255, 255, 255, .1);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, .031);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, .25);
+  backdrop-filter: blur(20px);
+}
+
+.discover-id {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.discover-id h1 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: #e1e2e8;
+  font-family: "Plus Jakarta Sans", var(--font);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 32px;
+  letter-spacing: 0;
+}
+
+.discover-tags {
+  display: flex;
+  gap: 8px;
+}
+
+.discover-tag {
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-family: Inter, var(--font);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 15px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.discover-tag.tone-teal {
+  background: rgba(0, 77, 103, .6);
+  color: #e6f5ff;
+}
+
+.discover-tag.tone-violet {
+  background: rgba(112, 0, 164, .6);
+  color: #f7d8ff;
+}
+
+.discover-bio {
+  margin: 0;
+  height: 45.5px;
+  overflow: hidden;
+  color: #c4c6cf;
+  font-family: Inter, var(--font);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 22.75px;
+}
+
+.discover-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 12px;
+}
+
+.discover-orb {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, .1);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .05);
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+}
+
+.discover-orb-nope,
+.discover-orb-like {
+  width: 56px;
+  height: 56px;
+}
+
+.discover-orb-super {
+  background: rgba(0, 77, 103, .3);
+}
+
+.discover-orb-like {
+  border: 0;
+  background: linear-gradient(135deg, #900028 0%, #7000a4 100%);
+  box-shadow:
+    0 20px 25px -5px rgba(0, 0, 0, .4),
+    0 8px 10px -6px rgba(0, 0, 0, .4);
+}
+
+@media (max-width: 900px) {
+  .atrium {
+    grid-template-columns: 1fr auto;
+    height: auto;
+    min-height: 64px;
+    padding: 12px 16px;
+    row-gap: 10px;
+  }
+  .atrium-nav {
+    grid-column: 1 / -1;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .stage-discover { padding: 24px 16px 32px; }
+  .discover-card { height: min(750px, calc(100vh - 140px)); }
+}

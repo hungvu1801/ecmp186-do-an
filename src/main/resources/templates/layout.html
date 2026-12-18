@@ -1,6 +1,7 @@
 <!DOCTYPE html>
-<html lang="vi" xmlns:th="http://www.thymeleaf.org"
-      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      th:lang="${shell == 'discover'} ? 'en' : 'vi'">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,11 +9,32 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap">
+    <link th:if="${shell == 'discover'}" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap">
     <link rel="stylesheet" th:href="@{/css/theme.css}">
+    <link th:if="${shell == 'discover'}" rel="stylesheet" th:href="@{/css/discover.css}">
 </head>
-<body>
+<body th:classappend="${shell == 'discover'} ? 'discover'">
 <div class="app">
-<header class="topbar">
+<header class="atrium" th:if="${shell == 'discover'}">
+    <a class="atrium-brand" th:href="@{/discover}">The Ethereal Atrium</a>
+    <nav class="atrium-nav">
+        <a th:href="@{/discover}"
+           th:classappend="${#strings.contains(#httpServletRequest.requestURI, '/discover')} ? 'is-active'">Explore</a>
+        <a href="#">Matches</a>
+        <a href="#">Messages</a>
+        <a href="#">Profile</a>
+    </nav>
+    <div class="atrium-tools">
+        <button class="atrium-icon" type="button" aria-label="Notifications">
+            <img th:src="@{/img/discover/bell.svg}" width="13.3333" height="16.6667" alt="">
+        </button>
+        <button class="atrium-icon" type="button" aria-label="Settings">
+            <img th:src="@{/img/discover/settings.svg}" width="16.75" height="16.6667" alt="">
+        </button>
+        <img class="atrium-avatar" th:src="@{${viewerAvatar}}" width="32" height="32" alt="">
+    </div>
+</header>
+<header class="topbar" th:unless="${shell == 'discover'}">
     <a class="brand" th:href="@{/users}">Matching</a>
     <nav class="nav">
         <a th:href="@{/users}"
@@ -22,7 +44,7 @@
     </nav>
 </header>
 <div class="shell">
-<aside class="rail">
+<aside class="rail" th:unless="${shell == 'discover'}">
     <p class="rail-kicker">Quản lý</p>
     <h2 class="rail-title">Hồ sơ</h2>
     <nav class="rail-nav">
@@ -39,7 +61,7 @@
     </nav>
     <a class="rail-action" th:href="@{/users/add}">Thêm người dùng</a>
 </aside>
-<main class="stage">
+<main class="stage" th:classappend="${shell == 'discover'} ? 'stage-discover'">
     <div th:if="${success}" class="flash flash-ok" th:text="${success}"></div>
     <div th:if="${error}" class="flash flash-bad" th:text="${error}"></div>
     <section layout:fragment="content"></section>
