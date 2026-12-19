@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head><title>Explore</title></head>
+<body>
+<section layout:fragment="content" class="discover-canvas">
+    <article class="discover-card" id="discoverCard" data-state="idle">
+        <div class="discover-photo">
+            <img th:src="@{${profile.photo}}" alt="">
+        </div>
+
+        <p class="discover-distance">
+            <img th:src="@{/img/discover/pin.svg}" alt="">
+            <span th:text="${profile.distance}">2 Miles Away</span>
+        </p>
+
+        <p class="discover-badge discover-badge-like" aria-hidden="true">Like</p>
+        <p class="discover-badge discover-badge-nope" aria-hidden="true">Nope</p>
+
+        <div class="discover-glass">
+            <div class="discover-id">
+                <h1>
+                    <span th:text="|${profile.name}, ${profile.age}|">Seraphina, 24</span>
+                    <img th:if="${profile.verified}" th:src="@{/img/discover/verified.svg}" alt="Verified">
+                </h1>
+                <div class="discover-tags">
+                    <span th:each="tag : ${profile.tags}"
+                          th:class="|discover-tag ${tag.tone}|"
+                          th:text="${tag.label}">Astrologist</span>
+                </div>
+            </div>
+            <p class="discover-bio" th:text="${profile.bio}">Bio</p>
+            <div class="discover-actions">
+                <button class="discover-orb" type="button" data-action="rewind" aria-label="Rewind">
+                    <img th:src="@{/img/discover/rewind.svg}" alt="">
+                </button>
+                <button class="discover-orb discover-orb-nope" type="button" data-action="nope" aria-label="Nope" aria-pressed="false">
+                    <img th:src="@{/img/discover/nope.svg}" alt="">
+                </button>
+                <button class="discover-orb discover-orb-super" type="button" data-action="superlike" aria-label="Super Like">
+                    <img th:src="@{/img/discover/superlike.svg}" alt="">
+                </button>
+                <button class="discover-orb discover-orb-like" type="button" data-action="like" aria-label="Like" aria-pressed="false">
+                    <img th:src="@{/img/discover/like.svg}" alt="">
+                </button>
+            </div>
+        </div>
+    </article>
+</section>
+</body>
+</html>

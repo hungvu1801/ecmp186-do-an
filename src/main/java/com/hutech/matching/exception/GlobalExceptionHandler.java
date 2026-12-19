@@ -1,15 +1,26 @@
 package com.hutech.matching.exception;
 
+import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.ResponseStatus;
 
 /** Bắt lỗi tập trung cho mọi Controller, hiển thị trang error.html */
 @ControllerAdvice
 public class GlobalExceptionHandler {
+
+    /**
+     * Thay thế #httpServletRequest.requestURI (đã bị loại bỏ từ Thymeleaf 3.1 / Spring Boot 3.x)
+     * để layout.html đánh dấu mục menu đang active.
+     */
+    @ModelAttribute("requestURI")
+    public String requestURI(HttpServletRequest request) {
+        return request != null ? request.getRequestURI() : "";
+    }
 
     @ExceptionHandler(ResourceNotFoundException.class)
     @ResponseStatus(HttpStatus.NOT_FOUND)
