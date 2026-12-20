@@ -1,0 +1,1396 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tin nhắn — The Ethereal Atrium</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background-color: #f7f7f7;
+      color: #242424;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input {
+      font-family: inherit;
+    }
+
+    .app {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      min-height: 640px;
+      background-color: #f7f7f7;
+      overflow: hidden;
+    }
+
+    /* Global navigation */
+    .topbar {
+      height: 64px;
+      flex-shrink: 0;
+      background-color: #ffffff;
+      border-bottom: 1px solid #d1d1d1;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      width: 236px;
+      flex-shrink: 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: #242424;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+    }
+
+    .nav-link {
+      font-size: 14px;
+      font-weight: 500;
+      color: #4d4d4d;
+      text-decoration: none;
+      padding: 7px 10px;
+      border-radius: 5px;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-link:hover {
+      background-color: #f5f5f5;
+      color: #242424;
+    }
+
+    .nav-link.is-active {
+      background-color: #ebebeb;
+      font-weight: 700;
+      color: #242424;
+    }
+
+    .account-controls {
+      width: 236px;
+      height: 32px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 19px;
+    }
+
+    .icon-btn {
+      background: transparent;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.9;
+      transition: opacity 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      opacity: 1;
+    }
+
+    .icon-notifications {
+      width: 13.333px;
+      height: 16.667px;
+      display: block;
+    }
+
+    .icon-settings {
+      width: 16.75px;
+      height: 16.667px;
+      display: block;
+    }
+
+    .avatar-me {
+      width: 30px;
+      height: 30px;
+      border-radius: 15px;
+      background-color: #dedede;
+      border: 1px solid #c4c4c4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 600;
+      color: #454545;
+      flex-shrink: 0;
+      user-select: none;
+    }
+
+    /* Three-column layout: 290 / 1fr / 290 */
+    .workspace {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      align-items: stretch;
+      gap: 24px;
+      padding: 16px 24px 32px;
+      overflow: hidden;
+    }
+
+    /* Left Column */
+    .sidebar-left {
+      width: 290px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      min-height: 0;
+    }
+
+    .card {
+      background-color: #ffffff;
+      border: 1px solid #d1d1d1;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .new-matches-card {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      flex-shrink: 0;
+    }
+
+    .card-heading-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      white-space: nowrap;
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #242424;
+    }
+
+    .new-count {
+      font-size: 12px;
+      font-weight: 600;
+      color: #474747;
+    }
+
+    .match-strip {
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+
+    .match-item {
+      background: transparent;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    .match-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 22px;
+      background-color: #dedede;
+      border: 1px solid #c4c4c4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 600;
+      color: #454545;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .match-item:hover .match-avatar,
+    .match-item.is-active .match-avatar {
+      border-color: #555555;
+      background-color: #d4d4d4;
+    }
+
+    .match-name {
+      font-size: 10px;
+      font-weight: 600;
+      color: #4d4d4d;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .recent-chats-card {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .recent-chats-heading {
+      padding: 4px;
+      flex-shrink: 0;
+    }
+
+    .chat-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      overflow-y: auto;
+      min-height: 0;
+    }
+
+    .chat-item {
+      width: 100%;
+      text-align: left;
+      background-color: #ffffff;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      padding: 10px 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .chat-item:hover {
+      background-color: #f5f5f5;
+    }
+
+    .chat-item.is-selected {
+      background-color: #e8e8e8;
+      border-color: #999999;
+    }
+
+    .chat-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 18px;
+      background-color: #dedede;
+      border: 1px solid #c4c4c4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 600;
+      color: #454545;
+      flex-shrink: 0;
+    }
+
+    .chat-summary {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .chat-summary-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      white-space: nowrap;
+    }
+
+    .chat-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: #242424;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .chat-item.is-selected .chat-name {
+      font-weight: 700;
+    }
+
+    .chat-time {
+      font-size: 9px;
+      font-weight: 600;
+      color: #525252;
+      flex-shrink: 0;
+      text-transform: uppercase;
+    }
+
+    .chat-preview {
+      font-size: 10px;
+      font-weight: 400;
+      color: #525252;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Center Column: Active Conversation */
+    .chat-main {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      background-color: #ffffff;
+      border: 1px solid #d1d1d1;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .chat-header {
+      height: 64px;
+      flex-shrink: 0;
+      background-color: #f6f6f6;
+      border-bottom: 1px solid #d1d1d1;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .header-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 20px;
+      background-color: #dedede;
+      border: 1px solid #c7c7c7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 600;
+      color: #424242;
+      flex-shrink: 0;
+    }
+
+    .active-contact {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .active-contact-name {
+      font-size: 16px;
+      font-weight: 700;
+      color: #242424;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .active-contact-status {
+      font-size: 11px;
+      font-weight: 600;
+      color: #525252;
+    }
+
+    .profile-info-btn {
+      width: 32px;
+      height: 32px;
+      flex-shrink: 0;
+      background: transparent;
+      border: none;
+      border-radius: 16px;
+      padding: 0;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .profile-info-btn:hover {
+      transform: scale(1.05);
+    }
+
+    .profile-info-btn.is-panel-hidden {
+      opacity: 0.55;
+    }
+
+    .profile-info-btn img {
+      width: 32px;
+      height: 32px;
+      display: block;
+    }
+
+    .message-history {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .timestamp-row {
+      display: flex;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .timestamp-pill {
+      background-color: #f0f0f0;
+      border-radius: 10px;
+      padding: 5px 10px;
+      font-size: 10px;
+      font-weight: 600;
+      color: #525252;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .msg-row {
+      display: flex;
+      width: 100%;
+    }
+
+    .msg-row--incoming {
+      align-items: flex-end;
+      gap: 10px;
+    }
+
+    .msg-row--incoming.is-grouped {
+      padding-left: 38px;
+    }
+
+    .msg-row--outgoing {
+      align-items: flex-end;
+      justify-content: flex-end;
+    }
+
+    .msg-avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 14px;
+      background-color: #dedede;
+      border: 1px solid #c7c7c7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 600;
+      color: #424242;
+      flex-shrink: 0;
+    }
+
+    .msg-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      max-width: 428px;
+    }
+
+    .msg-row--outgoing .msg-stack {
+      align-items: flex-end;
+    }
+
+    .msg-bubble {
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 1.45;
+      color: #212121;
+      word-break: break-word;
+      width: fit-content;
+      max-width: 428px;
+    }
+
+    .msg-row--incoming .msg-bubble {
+      background-color: #f0f0f0;
+    }
+
+    .msg-row--incoming.is-grouped .msg-bubble {
+      max-width: 392px;
+    }
+
+    .msg-row--outgoing .msg-bubble {
+      background-color: #d6d6d6;
+    }
+
+    .read-receipt {
+      font-size: 10px;
+      font-weight: 500;
+      color: #525252;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    /* Composer */
+    .message-composer {
+      flex-shrink: 0;
+      background-color: #f6f6f6;
+      border-top: 1px solid #d1d1d1;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .add-btn {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+      background: transparent;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .add-btn img {
+      width: 40px;
+      height: 40px;
+      display: block;
+    }
+
+    .composer-input {
+      flex: 1;
+      min-width: 0;
+      height: 44px;
+      background-color: #ffffff;
+      border: 1px solid #9e9e9e;
+      border-radius: 22px;
+      padding: 0 18px;
+      font-size: 14px;
+      color: #242424;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .composer-input::placeholder {
+      color: #5c5c5c;
+    }
+
+    .composer-input:focus {
+      border-color: #555555;
+    }
+
+    .btn-primary {
+      width: 76px;
+      height: 44px;
+      flex-shrink: 0;
+      border-radius: 22px;
+      background-color: #555555;
+      border: none;
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: #3d3d3d;
+    }
+
+    /* Right Column: Contact Profile */
+    .contact-profile {
+      width: 290px;
+      flex-shrink: 0;
+      background-color: #ffffff;
+      border: 1px solid #d1d1d1;
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .contact-profile.is-hidden {
+      display: none;
+    }
+
+    .wf-image {
+      width: 100%;
+      height: 288px;
+      flex-shrink: 0;
+      background-color: #e0e0e0;
+      border-bottom: 1px solid #9e9e9e;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .wf-image img {
+      position: absolute;
+      inset: -1px;
+      width: calc(100% + 2px);
+      height: calc(100% + 2px);
+      display: block;
+    }
+
+    .profile-details {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 19px;
+    }
+
+    .profile-name-block {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .profile-name {
+      font-size: 22px;
+      font-weight: 700;
+      color: #242424;
+    }
+
+    .profile-location {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #525252;
+    }
+
+    .profile-location img {
+      width: 9.333px;
+      height: 11.667px;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .profile-section {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .profile-section--tags {
+      gap: 8px;
+    }
+
+    .section-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: #242424;
+    }
+
+    .about-text {
+      font-size: 13px;
+      font-weight: 400;
+      line-height: 1.5;
+      color: #454545;
+    }
+
+    .tags-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .tag-pill {
+      background-color: #f0f0f0;
+      border-radius: 10px;
+      padding: 5px 6px;
+      font-size: 9px;
+      font-weight: 600;
+      color: #404040;
+      text-transform: uppercase;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .tag-pill--shared {
+      background-color: #e0e0e0;
+    }
+
+    .tag-pill--shared img {
+      width: 8.333px;
+      height: 7.646px;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .profile-action {
+      flex-shrink: 0;
+      background-color: #f6f6f6;
+      border-top: 1px solid #d1d1d1;
+      padding: 12px 16px;
+    }
+
+    .btn-secondary {
+      width: 100%;
+      height: 44px;
+      background-color: #ffffff;
+      border: 1px solid #555555;
+      border-radius: 22px;
+      font-size: 15px;
+      font-weight: 600;
+      color: #333333;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      background-color: #f0f0f0;
+    }
+
+    /* Full Profile Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(36, 36, 36, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 440px;
+      background-color: #ffffff;
+      border: 1px solid #d1d1d1;
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-header {
+      background-color: #f6f6f6;
+      border-bottom: 1px solid #d1d1d1;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #242424;
+    }
+
+    .modal-close {
+      background: #ffffff;
+      border: 1px solid #9e9e9e;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #333333;
+      cursor: pointer;
+    }
+
+    .modal-body {
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      max-height: 75vh;
+      overflow-y: auto;
+    }
+
+    @media (max-width: 1080px) {
+      .contact-profile {
+        width: 250px;
+      }
+      .sidebar-left {
+        width: 250px;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .app {
+        height: auto;
+        min-height: 100vh;
+        overflow: visible;
+      }
+      .workspace {
+        flex-direction: column;
+        overflow: visible;
+      }
+      .sidebar-left,
+      .contact-profile {
+        width: 100%;
+      }
+      .chat-main {
+        min-height: 520px;
+      }
+      .brand,
+      .account-controls {
+        width: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <a class="brand" href="#">The Ethereal Atrium</a>
+      <nav class="nav" aria-label="Điều hướng chính">
+        <a class="nav-link" href="#">Khám phá</a>
+        <a class="nav-link" href="#">Tương hợp</a>
+        <a class="nav-link is-active" href="#">Tin nhắn</a>
+        <a class="nav-link" href="#">Hồ sơ</a>
+      </nav>
+      <div class="account-controls">
+        <button class="icon-btn" type="button" aria-label="Thông báo" title="Thông báo">
+          <img class="icon-notifications" src="./assets/messages/notifications.svg" alt="">
+        </button>
+        <button class="icon-btn" type="button" aria-label="Cài đặt" title="Cài đặt">
+          <img class="icon-settings" src="./assets/messages/settings.svg" alt="">
+        </button>
+        <div class="avatar-me" title="Hồ sơ của bạn">TÔI</div>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <!-- Cột trái: Tương hợp mới & Đoạn chat gần đây -->
+      <aside class="sidebar-left">
+        <section class="card new-matches-card" aria-label="Tương hợp mới">
+          <div class="card-heading-row">
+            <h2 class="card-title">Tương hợp mới</h2>
+            <span class="new-count">12 mới</span>
+          </div>
+          <div class="match-strip" id="matchStrip"></div>
+        </section>
+
+        <section class="card recent-chats-card" aria-label="Đoạn chat gần đây">
+          <div class="recent-chats-heading">
+            <h2 class="card-title">Đoạn chat gần đây</h2>
+          </div>
+          <div class="chat-list" id="chatList"></div>
+        </section>
+      </aside>
+
+      <!-- Cột giữa: Khung tin nhắn đang chọn -->
+      <section class="chat-main" aria-label="Khung tin nhắn">
+        <header class="chat-header">
+          <div class="header-avatar" id="headerAvatar">IT</div>
+          <div class="active-contact">
+            <div class="active-contact-name" id="headerName">Isabella Thorne</div>
+            <div class="active-contact-status" id="headerStatus">Đang hoạt động</div>
+          </div>
+          <button
+            class="profile-info-btn"
+            id="toggleProfileBtn"
+            type="button"
+            aria-label="Ẩn hoặc hiện thông tin người đang chat"
+            aria-expanded="true"
+            title="Thông tin người đang chat"
+          >
+            <img src="./assets/messages/profile-info.svg" alt="">
+          </button>
+        </header>
+
+        <div class="message-history" id="messageHistory"></div>
+
+        <form class="message-composer" id="composerForm" autocomplete="off">
+          <button class="add-btn" id="quickEmojiBtn" type="button" aria-label="Thêm biểu tượng" title="Thêm nhanh lời chào">
+            <img src="./assets/messages/add-to-message.svg" alt="">
+          </button>
+          <input
+            class="composer-input"
+            id="messageInput"
+            type="text"
+            placeholder="Nhập tin nhắn..."
+            aria-label="Nhập tin nhắn"
+          >
+          <button class="btn-primary" type="submit">Gửi</button>
+        </form>
+      </section>
+
+      <!-- Cột phải: Thông tin người đang chat -->
+      <aside class="contact-profile" id="contactProfile" aria-label="Thông tin người đang chat">
+        <div class="wf-image" aria-hidden="true">
+          <img src="./assets/messages/wf-image-x.svg" alt="">
+        </div>
+
+        <div class="profile-details">
+          <div class="profile-name-block">
+            <h2 class="profile-name" id="profileNameAge">Isabella, 24</h2>
+            <div class="profile-location">
+              <img src="./assets/messages/location-pin.svg" alt="">
+              <span id="profileLocation">New York, NY</span>
+            </div>
+          </div>
+
+          <div class="profile-section">
+            <h3 class="section-label">Giới thiệu</h3>
+            <p class="about-text" id="profileAbout"></p>
+          </div>
+
+          <div class="profile-section profile-section--tags">
+            <h3 class="section-label">Sở thích</h3>
+            <div class="tags-wrap" id="profileInterests"></div>
+          </div>
+
+          <div class="profile-section profile-section--tags">
+            <h3 class="section-label">Sở thích chung</h3>
+            <div class="tags-wrap" id="profileCommonInterests"></div>
+          </div>
+        </div>
+
+        <div class="profile-action">
+          <button class="btn-secondary" id="viewFullProfileBtn" type="button">Xem hồ sơ đầy đủ</button>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Modal xem hồ sơ đầy đủ -->
+  <div class="modal-backdrop" id="profileModal" role="dialog" aria-modal="true" aria-labelledby="modalProfileTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modalProfileTitle">Hồ sơ chi tiết</h2>
+        <button class="modal-close" id="closeModalBtn" type="button">Đóng</button>
+      </div>
+      <div class="modal-body" id="modalProfileBody"></div>
+    </div>
+  </div>
+
+  <script>
+    const newMatches = [
+      {
+        id: 'sophie',
+        initials: 'S',
+        shortName: 'SOPHIE',
+        fullName: 'Sophie Laurent',
+        age: 23,
+        status: 'Mới tương hợp hôm nay',
+        location: 'Brooklyn, NY',
+        about: 'Nhiếp ảnh gia phim 35mm, thích cà phê sáng và những buổi triển lãm cuối tuần.',
+        interests: ['NHIẾP ẢNH', 'CÀ PHÊ', 'ĐIỆN ẢNH'],
+        commonInterests: ['NGHỆ THUẬT ĐƯƠNG ĐẠI'],
+        timestampLabel: 'HÔM NAY, 09:15 SA',
+        messages: [
+          { sender: 'them', text: 'Chào bạn! Rất vui được kết nối với bạn trên The Ethereal Atrium.', grouped: false }
+        ]
+      },
+      {
+        id: 'marcus',
+        initials: 'M',
+        shortName: 'MARCUS',
+        fullName: 'Marcus Vance',
+        age: 26,
+        status: 'Đang hoạt động',
+        location: 'Manhattan, NY',
+        about: 'Kiến trúc sư yêu thích nhạc jazz cổ điển và thiết kế tối giản.',
+        interests: ['KIẾN TRÚC', 'JAZZ', 'ĐỌC SÁCH'],
+        commonInterests: ['KIẾN TRÚC', 'DẠO PHỐ'],
+        timestampLabel: 'HÔM NAY, 08:40 SA',
+        messages: [
+          { sender: 'them', text: 'Gu âm nhạc của bạn ấn tượng thật đấy! Cuối tuần này bạn có đi nghe live jazz không?', grouped: false }
+        ]
+      },
+      {
+        id: 'elena',
+        initials: 'E',
+        shortName: 'ELENA',
+        fullName: 'Elena Rostova',
+        age: 25,
+        status: 'Hoạt động 15 phút trước',
+        location: 'Queens, NY',
+        about: 'Nhà thiết kế đồ họa và người sưu tầm sách nghệ thuật độc lập.',
+        interests: ['THIẾT KẾ', 'GỐM SỨ', 'DU LỊCH'],
+        commonInterests: ['NGHỆ THUẬT SỐ'],
+        timestampLabel: 'HÔM QUA, 07:20 CH',
+        messages: [
+          { sender: 'them', text: 'Xin chào! Mình thấy chúng ta đều thích nghệ thuật số đó.', grouped: false }
+        ]
+      }
+    ];
+
+    const conversations = [
+      {
+        id: 'isabella',
+        initials: 'IT',
+        fullName: 'Isabella Thorne',
+        firstName: 'Isabella',
+        age: 24,
+        status: 'Đang hoạt động',
+        timeLabel: '2 PHÚT TRƯỚC',
+        preview: 'Mình cũng thích phòng tranh đó lắm! Thứ Năm tới...',
+        location: 'New York, NY',
+        about: 'Một người yêu nghệ thuật thực thụ. Cuối tuần mình thường khám phá các phòng tranh ẩn mình và tìm quán espresso ngon nhất thành phố.',
+        interests: ['NGHỆ THUẬT HIỆN ĐẠI', 'JAZZ', 'KIẾN TRÚC'],
+        commonInterests: ['NGHỆ THUẬT SỐ', 'THAM QUAN PHÒNG TRANH'],
+        timestampLabel: 'THỨ BA, 10:45 SA',
+        messages: [
+          {
+            sender: 'them',
+            text: 'Chào bạn! Mình thấy hồ sơ của bạn nhắc đến khu trưng bày nghệ thuật hiện đại mới ở MET. Bạn đã ghé phòng tranh thử nghiệm ở trung tâm chưa?',
+            grouped: false
+          },
+          {
+            sender: 'me',
+            text: 'Ồ, tất nhiên rồi! Mình đã có mặt ở đêm khai mạc tháng trước. Các tác phẩm sắp đặt kỹ thuật số thực sự ngoạn mục. 🎨',
+            receipt: 'ĐÃ XEM 11:02 SA'
+          },
+          {
+            sender: 'them',
+            text: 'Mình đã bỏ lỡ đêm khai mạc mất rồi! Nghe nói ở đó có tác phẩm phản ứng theo nhịp tim đúng không?',
+            grouped: true
+          },
+          {
+            sender: 'them',
+            text: 'Mình cũng thích phòng tranh đó lắm! Thứ Năm tới mình rảnh, nếu bạn muốn quay lại và dẫn mình đi xem cùng nhé? ✨',
+            grouped: false
+          }
+        ]
+      },
+      {
+        id: 'clara',
+        initials: 'CV',
+        fullName: 'Clara Vance',
+        firstName: 'Clara',
+        age: 25,
+        status: 'Hoạt động 1 giờ trước',
+        timeLabel: '1 GIỜ TRƯỚC',
+        preview: 'Haha, thực ra điều đó cũng rất hợp lý đó.',
+        location: 'SoHo, NY',
+        about: 'Biên tập viên tạp chí văn hóa, mê tiểu thuyết trinh thám và những buổi chiều mưa ở tiệm sách cũ.',
+        interests: ['VĂN HỌC', 'ẨM THỰC', 'CHẠY BỘ'],
+        commonInterests: ['CÀ PHÊ ĐẶC SẢN', 'TRIỂN LÃM'],
+        timestampLabel: 'HÔM NAY, 09:30 SA',
+        messages: [
+          {
+            sender: 'me',
+            text: 'Mình nghĩ đọc sách giấy vẫn mang lại cảm giác tập trung hơn hẳn đọc trên màn hình.',
+            receipt: 'ĐÃ XEM 09:42 SA'
+          },
+          {
+            sender: 'them',
+            text: 'Haha, thực ra điều đó cũng rất hợp lý đó.',
+            grouped: false
+          }
+        ]
+      },
+      {
+        id: 'david',
+        initials: 'DC',
+        fullName: 'David Chen',
+        firstName: 'David',
+        age: 27,
+        status: 'Hoạt động hôm qua',
+        timeLabel: 'HÔM QUA',
+        preview: 'Bạn nhất định phải thử món trà matcha ở đó...',
+        location: 'Midtown, NY',
+        about: 'Kỹ sư phần mềm ban ngày, đầu bếp tại gia ban đêm. Luôn tìm kiếm công thức ramen chuẩn vị.',
+        interests: ['NẤU ĂN', 'LEO NÚI', 'TRÀ ĐẠO'],
+        commonInterests: ['ẨM THỰC', 'PHIM TÀI LIỆU'],
+        timestampLabel: 'HÔM QUA, 08:15 CH',
+        messages: [
+          {
+            sender: 'them',
+            text: 'Quán mới mở gần công viên có không gian yên tĩnh cực kỳ.',
+            grouped: false
+          },
+          {
+            sender: 'them',
+            text: 'Bạn nhất định phải thử món trà matcha ở đó nhé!',
+            grouped: true
+          }
+        ]
+      }
+    ];
+
+    let activeId = 'isabella';
+
+    const matchStripEl = document.getElementById('matchStrip');
+    const chatListEl = document.getElementById('chatList');
+    const headerAvatarEl = document.getElementById('headerAvatar');
+    const headerNameEl = document.getElementById('headerName');
+    const headerStatusEl = document.getElementById('headerStatus');
+    const messageHistoryEl = document.getElementById('messageHistory');
+    const composerFormEl = document.getElementById('composerForm');
+    const messageInputEl = document.getElementById('messageInput');
+    const quickEmojiBtn = document.getElementById('quickEmojiBtn');
+    const toggleProfileBtn = document.getElementById('toggleProfileBtn');
+    const contactProfileEl = document.getElementById('contactProfile');
+    const profileNameAgeEl = document.getElementById('profileNameAge');
+    const profileLocationEl = document.getElementById('profileLocation');
+    const profileAboutEl = document.getElementById('profileAbout');
+    const profileInterestsEl = document.getElementById('profileInterests');
+    const profileCommonInterestsEl = document.getElementById('profileCommonInterests');
+    const viewFullProfileBtn = document.getElementById('viewFullProfileBtn');
+    const profileModalEl = document.getElementById('profileModal');
+    const modalProfileTitleEl = document.getElementById('modalProfileTitle');
+    const modalProfileBodyEl = document.getElementById('modalProfileBody');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+
+    function getAllContacts() {
+      return [...conversations, ...newMatches];
+    }
+
+    function getActiveContact() {
+      return getAllContacts().find((item) => item.id === activeId) || conversations[0];
+    }
+
+    function renderMatches() {
+      matchStripEl.innerHTML = '';
+      newMatches.forEach((match) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'match-item' + (match.id === activeId ? ' is-active' : '');
+        btn.innerHTML = `
+          <span class="match-avatar">${match.initials}</span>
+          <span class="match-name">${match.shortName}</span>
+        `;
+        btn.addEventListener('click', () => {
+          selectConversation(match.id);
+        });
+        matchStripEl.appendChild(btn);
+      });
+    }
+
+    function renderChatList() {
+      chatListEl.innerHTML = '';
+      conversations.forEach((chat) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'chat-item' + (chat.id === activeId ? ' is-selected' : '');
+        btn.innerHTML = `
+          <span class="chat-avatar">${chat.initials}</span>
+          <span class="chat-summary">
+            <span class="chat-summary-top">
+              <span class="chat-name">${escapeHtml(chat.fullName)}</span>
+              <span class="chat-time">${escapeHtml(chat.timeLabel)}</span>
+            </span>
+            <span class="chat-preview">${escapeHtml(chat.preview)}</span>
+          </span>
+        `;
+        btn.addEventListener('click', () => {
+          selectConversation(chat.id);
+        });
+        chatListEl.appendChild(btn);
+      });
+    }
+
+    function renderMessages(contact) {
+      headerAvatarEl.textContent = contact.initials;
+      headerNameEl.textContent = contact.fullName;
+      headerStatusEl.textContent = contact.status;
+
+      messageHistoryEl.innerHTML = '';
+
+      const tsRow = document.createElement('div');
+      tsRow.className = 'timestamp-row';
+      tsRow.innerHTML = `<span class="timestamp-pill">${escapeHtml(contact.timestampLabel)}</span>`;
+      messageHistoryEl.appendChild(tsRow);
+
+      contact.messages.forEach((msg) => {
+        const row = document.createElement('div');
+        if (msg.sender === 'me') {
+          row.className = 'msg-row msg-row--outgoing';
+          row.innerHTML = `
+            <div class="msg-stack">
+              <div class="msg-bubble">${escapeHtml(msg.text)}</div>
+              ${msg.receipt ? `<span class="read-receipt">${escapeHtml(msg.receipt)}</span>` : ''}
+            </div>
+          `;
+        } else {
+          row.className = 'msg-row msg-row--incoming' + (msg.grouped ? ' is-grouped' : '');
+          row.innerHTML = `
+            ${msg.grouped ? '' : `<div class="msg-avatar">${escapeHtml(contact.initials)}</div>`}
+            <div class="msg-stack">
+              <div class="msg-bubble">${escapeHtml(msg.text)}</div>
+            </div>
+          `;
+        }
+        messageHistoryEl.appendChild(row);
+      });
+
+      messageHistoryEl.scrollTop = messageHistoryEl.scrollHeight;
+    }
+
+    function renderProfile(contact) {
+      const displayFirst = contact.firstName || contact.fullName.split(' ')[0];
+      profileNameAgeEl.textContent = `${displayFirst}, ${contact.age}`;
+      profileLocationEl.textContent = contact.location;
+      profileAboutEl.textContent = contact.about;
+
+      profileInterestsEl.innerHTML = '';
+      contact.interests.forEach((interest) => {
+        const tag = document.createElement('span');
+        tag.className = 'tag-pill';
+        tag.textContent = interest;
+        profileInterestsEl.appendChild(tag);
+      });
+
+      profileCommonInterestsEl.innerHTML = '';
+      contact.commonInterests.forEach((interest) => {
+        const tag = document.createElement('span');
+        tag.className = 'tag-pill tag-pill--shared';
+        tag.innerHTML = `
+          <img src="./assets/messages/shared-interest.svg" alt="">
+          <span>${escapeHtml(interest)}</span>
+        `;
+        profileCommonInterestsEl.appendChild(tag);
+      });
+    }
+
+    function selectConversation(id) {
+      const matchIndex = newMatches.findIndex((m) => m.id === id);
+      const existsInChats = conversations.some((c) => c.id === id);
+
+      if (matchIndex !== -1 && !existsInChats) {
+        const m = newMatches[matchIndex];
+        conversations.unshift({
+          id: m.id,
+          initials: m.initials,
+          fullName: m.fullName,
+          firstName: m.fullName.split(' ')[0],
+          age: m.age,
+          status: m.status,
+          timeLabel: 'MỚI',
+          preview: m.messages[m.messages.length - 1].text,
+          location: m.location,
+          about: m.about,
+          interests: m.interests,
+          commonInterests: m.commonInterests,
+          timestampLabel: m.timestampLabel,
+          messages: m.messages
+        });
+      }
+
+      activeId = id;
+      const contact = getActiveContact();
+      renderMatches();
+      renderChatList();
+      renderMessages(contact);
+      renderProfile(contact);
+    }
+
+    composerFormEl.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const text = messageInputEl.value.trim();
+      if (!text) return;
+
+      const contact = getActiveContact();
+      const now = new Date();
+      const timeText = now.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+
+      contact.messages.push({
+        sender: 'me',
+        text,
+        receipt: `ĐÃ GỬI ${timeText}`
+      });
+
+      contact.preview = text;
+      contact.timeLabel = 'VỪA XONG';
+      messageInputEl.value = '';
+
+      renderChatList();
+      renderMessages(contact);
+    });
+
+    quickEmojiBtn.addEventListener('click', () => {
+      const current = messageInputEl.value;
+      messageInputEl.value = current ? `${current} ✨` : 'Chào bạn! Hôm nay của bạn thế nào? ✨';
+      messageInputEl.focus();
+    });
+
+    toggleProfileBtn.addEventListener('click', () => {
+      const isHidden = contactProfileEl.classList.toggle('is-hidden');
+      toggleProfileBtn.classList.toggle('is-panel-hidden', isHidden);
+      toggleProfileBtn.setAttribute('aria-expanded', String(!isHidden));
+    });
+
+    viewFullProfileBtn.addEventListener('click', () => {
+      const contact = getActiveContact();
+      modalProfileTitleEl.textContent = `${contact.fullName}, ${contact.age}`;
+      modalProfileBodyEl.innerHTML = `
+        <div class="profile-location">
+          <img src="./assets/messages/location-pin.svg" alt="">
+          <span>${escapeHtml(contact.location)} · ${escapeHtml(contact.status)}</span>
+        </div>
+        <div class="profile-section">
+          <h3 class="section-label">Giới thiệu</h3>
+          <p class="about-text">${escapeHtml(contact.about)}</p>
+        </div>
+        <div class="profile-section profile-section--tags">
+          <h3 class="section-label">Sở thích</h3>
+          <div class="tags-wrap">
+            ${contact.interests.map((i) => `<span class="tag-pill">${escapeHtml(i)}</span>`).join('')}
+          </div>
+        </div>
+        <div class="profile-section profile-section--tags">
+          <h3 class="section-label">Sở thích chung</h3>
+          <div class="tags-wrap">
+            ${contact.commonInterests.map((i) => `
+              <span class="tag-pill tag-pill--shared">
+                <img src="./assets/messages/shared-interest.svg" alt="">
+                <span>${escapeHtml(i)}</span>
+              </span>
+            `).join('')}
+          </div>
+        </div>
+      `;
+      profileModalEl.classList.add('is-open');
+    });
+
+    closeModalBtn.addEventListener('click', () => {
+      profileModalEl.classList.remove('is-open');
+    });
+
+    profileModalEl.addEventListener('click', (event) => {
+      if (event.target === profileModalEl) {
+        profileModalEl.classList.remove('is-open');
+      }
+    });
+
+    function escapeHtml(value) {
+      return String(value)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // Khởi tạo giao diện ban đầu
+    selectConversation(activeId);
+  </script>
+</body>
+</html>
