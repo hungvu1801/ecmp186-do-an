@@ -19,7 +19,7 @@ public class LoginForm {
 
     @NotNull(message = "Vui lòng nhập mật khẩu")
     @Size(min = 8, max = 72, message = "Mật khẩu phải từ 8 đến 72 ký tự")
-    @Pattern(regexp = "^[^\\p{Cntrl}]*$", message = "Mật khẩu chứa ký tự không hợp lệ")
+    @Pattern(regexp = "^[^\\p{Cc}]*$", message = "Mật khẩu chứa ký tự không hợp lệ")
     private String password;
 
     public String getIdentifier() { return identifier; }
