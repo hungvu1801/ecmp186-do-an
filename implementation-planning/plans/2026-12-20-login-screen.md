@@ -8,7 +8,7 @@
 
 **Tech Stack:** Spring Boot 3.5.7, Thymeleaf + layout dialect, Jakarta Validation, JUnit 5, MockMvc, vanilla JS/CSS.
 
-**Spec:** `docs/superpowers/specs/2026-12-20-login-screen-design.md`
+**Spec:** `implementation-planning/specs/2026-12-20-login-screen-design.md`
 
 ## Global Constraints
 - No React/Node (user chose Thymeleaf). Base package `com.hutech.matching`.
