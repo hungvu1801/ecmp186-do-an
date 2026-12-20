@@ -14,3 +14,7 @@ implementation-planning/
 | Authen – Login screen | [spec](specs/2026-12-20-login-screen-design.md) | [plan](plans/2026-12-20-login-screen.md) |
 
 UI/styling conventions live separately in `docs/conventions/ui-conventions.md`.
+
+## Evidence
+`evidence/` holds screenshots of the implemented result, referenced from the PR description:
+Figma reference (`00`), desktop 1280px (`01`), validation errors (`02`), generic bad-credentials error (`03`), narrow 500px layout (`04`).
