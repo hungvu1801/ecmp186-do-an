@@ -10,6 +10,18 @@
   --card: rgba(255, 255, 255, .06);
   --like: #3dce8a;
   --radius: 24px;
+  --radius-card: 40px;
+  --radius-pill: 999px;
+  --bg-deep: #0c0e12;
+  --glass-bg: rgba(255, 255, 255, .04);
+  --glass-border: rgba(255, 255, 255, .1);
+  --field-bg: #fff;
+  --field-ink: #14060c;
+  --field-placeholder: #9a9098;
+  --danger: #ffb4be;
+  --danger-line: #ff8b98;
+  --grad-cta: linear-gradient(90deg, #b3124f 0%, #7b2fb5 55%, #1c6fa8 100%);
+  --focus-ring: 0 0 0 3px rgba(231, 160, 184, .45);
   --font: "Plus Jakarta Sans", "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
 }
 
@@ -146,6 +158,16 @@ h1 { margin: 0; font-size: 28px; font-weight: 600; letter-spacing: -0.04em; }
   border: 1px solid rgba(255, 190, 90, .28);
 }
 .btn-sm { padding: 8px 14px; font-size: 14px; }
+.btn-cta {
+  width: 100%; height: 56px; padding: 0 24px;
+  color: #fff; font-size: 15px; font-weight: 700;
+  background: var(--grad-cta);
+  border-radius: var(--radius-pill);
+  box-shadow: 0 10px 30px rgba(123, 47, 181, .28);
+}
+.btn-cta:hover { filter: brightness(1.1); }
+.btn-cta:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.btn-cta:disabled { opacity: .6; cursor: not-allowed; filter: none; }
 
 .search { display: flex; gap: 8px; margin-bottom: 22px; }
 .search input {
