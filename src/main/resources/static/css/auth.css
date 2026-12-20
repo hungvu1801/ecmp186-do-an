@@ -86,7 +86,7 @@
   border: 2px solid transparent;
   border-radius: var(--radius-pill);
 }
-.auth-field__input::placeholder { color: var(--field-placeholder); }
+.auth-field__input::placeholder { color: var(--field-placeholder); opacity: 1; }
 .auth-field__input:focus { border-color: var(--brand); box-shadow: var(--focus-ring); }
 .auth-field--invalid .auth-field__input { border-color: var(--danger-line); }
 .auth-field__control .auth-field__input { padding-right: 56px; }

@@ -22,7 +22,7 @@ Never hard-code a color, radius or shadow in a feature stylesheet if a token exi
 | `--brand` / `--brand-press` | `#e7a0b8` / `#c46b8a` | Links, accents, focus |
 | `--ink` / `--muted` | `#f4eef2` / 62% ink | Text / secondary text |
 | `--glass-bg` / `--glass-border` | white 4% / white 10% | Card surfaces |
-| `--field-bg` / `--field-ink` / `--field-placeholder` | `#fff` / `#14060c` / `#9a9098` | Auth input pills |
+| `--field-bg` / `--field-ink` / `--field-placeholder` | `#fff` / `#14060c` / `#746b72` | Auth input pills |
 | `--grad-cta` | crimson `#b3124f` → purple `#7b2fb5` → blue `#1c6fa8` | Primary call to action |
 | `--danger` / `--danger-line` | `#ffb4be` / `#ff8b98` | Error text / invalid border |
 | `--radius-card` / `--radius-pill` | 40px / 999px | Cards / buttons and inputs |
