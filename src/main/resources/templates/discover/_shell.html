@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<body>
+<th:block th:fragment="page(title)">
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${title} + ' | Matching'">Khám phá | Matching</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap">
+    <link rel="stylesheet" th:href="@{/css/theme.css}">
+</head>
+<body class="dx-body">
+<div class="dx-app" th:attr="data-screen=${screen}">
+    <header class="dx-top">
+        <a class="dx-brand" th:href="@{/discover/photos}">Matching</a>
+        <nav class="dx-nav">
+            <a class="is-active" th:href="@{/discover/photos}">Khám phá</a>
+            <a th:href="@{/users}">Hồ sơ</a>
+        </nav>
+        <span class="dx-top-spacer" aria-hidden="true"></span>
+    </header>
+
+    <div class="dx-main">
+        <aside class="dx-rail">
+            <p class="dx-kicker">Khám phá hồ sơ</p>
+            <h2 class="dx-rail-title">Bộ lọc khám phá</h2>
+            <nav class="dx-rail-nav" aria-label="Bộ lọc khám phá">
+                <span class="is-active">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                    Bộ lọc
+                </span>
+                <span>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.2A3.8 3.8 0 0 1 12 8a3.8 3.8 0 0 1 7 2.8C19 15.6 12 20 12 20z" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+                    Lượt thích mới
+                </span>
+                <span>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14v9H8l-3 3V6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+                    Trò chuyện gần đây
+                </span>
+                <span>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8 8l8 8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                    Đã chặn
+                </span>
+            </nav>
+            <button class="dx-location" type="button"
+                    th:if="${screen != 'no-footer'}">Cập nhật vị trí</button>
+        </aside>
+
+        <main class="dx-stage">
+            <p class="dx-empty" th:if="${person == null}">Chưa có hồ sơ để khám phá.</p>
+
+            <div class="dx-board" th:if="${person != null}">
+                <article class="dx-card" id="dx-card">
+                    <div class="dx-photo" id="dx-photo">
+                        <div class="dx-bars" id="dx-bars" th:if="${screen != 'no-footer'}"></div>
+                        <img id="dx-photo-img" alt="">
+                        <span class="dx-letter" id="dx-letter" hidden></span>
+                        <button class="dx-photo-hit dx-photo-prev" type="button" id="dx-photo-prev" aria-label="Ảnh trước"></button>
+                        <button class="dx-photo-hit dx-photo-next" type="button" id="dx-photo-next" aria-label="Ảnh sau"></button>
+                        <p class="dx-place" id="dx-place"
+                           th:text="${person.city}"
+                           th:hidden="${person.city == null or person.city == ''}"></p>
+                        <div class="dx-info" id="dx-info"
+                             th:classappend="${screen == 'modal' or screen == 'modal-v2'} ? 'is-openable'"
+                             th:role="${screen == 'modal' or screen == 'modal-v2'} ? 'button'"
+                             th:tabindex="${screen == 'modal' or screen == 'modal-v2'} ? 0">
+                            <h2><span id="dx-name" th:text="${person.fullName}"></span><span class="dx-age" id="dx-age" th:text="${', ' + person.age}"></span></h2>
+                            <p class="dx-tags">
+                                <span class="dx-goal" id="dx-goal"
+                                      th:text="${person.goal != null ? person.goal.name : ''}"
+                                      th:hidden="${person.goal == null}"></span>
+                            </p>
+                            <p class="dx-bio" id="dx-bio" th:text="${person.bio}"></p>
+                        </div>
+                        <div class="dx-actions">
+                            <button class="dx-act" type="button" id="dx-undo" aria-label="Hoàn tác" title="Hoàn tác">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8H4V4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M4.6 8.4A8 8 0 1 1 4 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                            </button>
+                            <button class="dx-act dx-act-pass" type="button" id="dx-pass" aria-label="Bỏ qua" title="Bỏ qua">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                            </button>
+                            <button class="dx-act dx-act-star" type="button" id="dx-star" aria-label="Siêu thích" title="Siêu thích">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5l2.1 4.4 4.8.7-3.5 3.4.8 4.8L12 15.6 7.8 17.8l.8-4.8L5.1 9.6l4.8-.7L12 4.5z" fill="currentColor"/></svg>
+                            </button>
+                            <button class="dx-act dx-act-like" type="button" id="dx-like" aria-label="Thích" title="Thích">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.2A3.8 3.8 0 0 1 12 8a3.8 3.8 0 0 1 7 2.8C19 15.6 12 20 12 20z" fill="currentColor"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <div class="dx-fabs" th:if="${screen == 'modal' or screen == 'modal-v2'}">
+                    <span class="dx-timer" th:if="${screen == 'modal-v2'}">29:59</span>
+                    <button class="dx-fab dx-fab-boost" type="button" aria-label="Tăng tốc" title="Tăng tốc">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3L6 13h5l-1 8 8-12h-5l0-6z" fill="currentColor"/></svg>
+                    </button>
+                    <button class="dx-fab dx-fab-badge" type="button" aria-label="Huy hiệu" title="Huy hiệu">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.2 4.6 5 .7-3.6 3.5.9 5L12 14.8 7.5 16.8l.9-5L4.8 8.3l5-.7L12 3z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 20h6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+
+<div class="dx-modal" id="dx-modal" hidden
+     th:if="${person != null and (screen == 'modal' or screen == 'modal-v2')}"
+     th:classappend="${screen == 'modal-v2'} ? 'is-wide'">
+    <div class="dx-modal-backdrop" id="dx-modal-backdrop"></div>
+    <div class="dx-modal-panel" role="dialog" aria-modal="true" aria-labelledby="dx-modal-name">
+        <button class="dx-modal-close" type="button" id="dx-modal-close" aria-label="Đóng">×</button>
+        <div class="dx-modal-photo" id="dx-modal-photo">
+            <img id="dx-modal-img" alt="">
+            <span class="dx-letter" id="dx-modal-letter" hidden></span>
+        </div>
+        <div class="dx-modal-detail">
+            <p class="dx-place" id="dx-modal-place"></p>
+            <h2 id="dx-modal-name"></h2>
+            <p class="dx-tags"><span class="dx-goal" id="dx-modal-goal" hidden></span></p>
+            <p class="dx-modal-bio" id="dx-modal-bio"></p>
+        </div>
+    </div>
+</div>
+
+<ul id="dx-people" hidden>
+    <li th:each="p : ${people}"
+        th:attr="data-id=${p.id},data-name=${p.fullName},data-age=${p.age},data-city=${p.city},data-bio=${p.bio},data-goal=${p.goal != null ? p.goal.name : ''},data-photos=${#strings.listJoin(p.photos.![url], '|')}">
+    </li>
+</ul>
+<p id="dx-current" hidden th:if="${person != null}" th:attr="data-id=${person.id}"></p>
+
+<script th:inline="javascript">
+(function () {
+    var screen = /*[[${screen}]]*/ 'photos';
+    var hasBars = screen !== 'no-footer';
+    var canModal = screen === 'modal' || screen === 'modal-v2';
+    var people = [];
+    document.querySelectorAll('#dx-people li').forEach(function (li) {
+        var photos = (li.getAttribute('data-photos') || '').split('|').filter(Boolean);
+        people.push({
+            id: li.getAttribute('data-id'),
+            fullName: li.getAttribute('data-name') || '',
+            age: li.getAttribute('data-age') || '',
+            city: li.getAttribute('data-city') || '',
+            bio: li.getAttribute('data-bio') || '',
+            goal: li.getAttribute('data-goal') || '',
+            photos: photos
+        });
+    });
+    var currentId = document.getElementById('dx-current');
+    var index = 0;
+    if (currentId) {
+        var found = people.findIndex(function (p) { return p.id === currentId.getAttribute('data-id'); });
+        if (found >= 0) index = found;
+    }
+    var photoIndex = 0;
+    var card = document.getElementById('dx-card');
+    var empty = document.querySelector('.dx-empty');
+    var board = document.querySelector('.dx-board');
+
+    function letterOf(name) {
+        return (name || '?').trim().charAt(0).toUpperCase() || '?';
+    }
+
+    function showPhoto(img, letterEl, person, i) {
+        var url = person.photos[i];
+        letterEl.textContent = letterOf(person.fullName);
+        if (!url) {
+            img.removeAttribute('src');
+            img.hidden = true;
+            letterEl.hidden = false;
+            return;
+        }
+        img.hidden = false;
+        letterEl.hidden = true;
+        img.onload = function () { img.hidden = false; letterEl.hidden = true; };
+        img.onerror = function () { img.hidden = true; letterEl.hidden = false; };
+        img.src = url;
+        img.alt = person.fullName;
+    }
+
+    function renderBars(person) {
+        var bars = document.getElementById('dx-bars');
+        if (!bars || !hasBars) return;
+        var count = Math.max(person.photos.length, 1);
+        bars.innerHTML = '';
+        for (var i = 0; i < count; i++) {
+            var bar = document.createElement('button');
+            bar.type = 'button';
+            bar.className = 'dx-bar' + (i === photoIndex ? ' is-on' : '');
+            bar.setAttribute('aria-label', 'Ảnh ' + (i + 1));
+            bar.addEventListener('click', (function (n) {
+                return function () { photoIndex = n; render(); };
+            })(i));
+            bars.appendChild(bar);
+        }
+    }
+
+    function fillText(person) {
+        document.getElementById('dx-name').textContent = person.fullName;
+        document.getElementById('dx-age').textContent = person.age ? ', ' + person.age : '';
+        document.getElementById('dx-place').textContent = person.city || '';
+        document.getElementById('dx-place').hidden = !person.city;
+        var goal = document.getElementById('dx-goal');
+        goal.textContent = person.goal || '';
+        goal.hidden = !person.goal;
+        document.getElementById('dx-bio').textContent = person.bio || '';
+        if (!canModal) return;
+        document.getElementById('dx-modal-name').textContent = person.fullName + (person.age ? ', ' + person.age : '');
+        document.getElementById('dx-modal-place').textContent = person.city || '';
+        document.getElementById('dx-modal-place').hidden = !person.city;
+        var modalGoal = document.getElementById('dx-modal-goal');
+        modalGoal.textContent = person.goal || '';
+        modalGoal.hidden = !person.goal;
+        document.getElementById('dx-modal-bio').textContent = person.bio || '';
+        showPhoto(document.getElementById('dx-modal-img'), document.getElementById('dx-modal-letter'), person, photoIndex);
+    }
+
+    function render() {
+        if (!people.length || index < 0 || index >= people.length) {
+            if (board) board.hidden = true;
+            if (card) card.hidden = true;
+            if (!empty) {
+                empty = document.createElement('p');
+                empty.className = 'dx-empty';
+                empty.textContent = 'Chưa có hồ sơ để khám phá.';
+                document.querySelector('.dx-stage').appendChild(empty);
+            }
+            empty.hidden = false;
+            closeModal();
+            return;
+        }
+        var person = people[index];
+        if (photoIndex >= Math.max(person.photos.length, 1)) photoIndex = 0;
+        if (board) board.hidden = false;
+        if (empty) empty.hidden = true;
+        fillText(person);
+        showPhoto(document.getElementById('dx-photo-img'), document.getElementById('dx-letter'), person, photoIndex);
+        renderBars(person);
+        var many = person.photos.length > 1;
+        document.getElementById('dx-photo-prev').hidden = !many;
+        document.getElementById('dx-photo-next').hidden = !many;
+    }
+
+    function nextPerson() {
+        index += 1;
+        photoIndex = 0;
+        render();
+    }
+
+    function openModal() {
+        var modal = document.getElementById('dx-modal');
+        if (!modal || !canModal) return;
+        modal.hidden = false;
+        document.body.classList.add('dx-modal-open');
+    }
+
+    function closeModal() {
+        var modal = document.getElementById('dx-modal');
+        if (!modal) return;
+        modal.hidden = true;
+        document.body.classList.remove('dx-modal-open');
+    }
+
+    if (people.length && document.getElementById('dx-card')) {
+        document.getElementById('dx-photo-prev').addEventListener('click', function (e) {
+            e.stopPropagation();
+            var person = people[index];
+            if (!person || person.photos.length < 2) return;
+            photoIndex = (photoIndex - 1 + person.photos.length) % person.photos.length;
+            render();
+        });
+        document.getElementById('dx-photo-next').addEventListener('click', function (e) {
+            e.stopPropagation();
+            var person = people[index];
+            if (!person || person.photos.length < 2) return;
+            photoIndex = (photoIndex + 1) % person.photos.length;
+            render();
+        });
+        document.getElementById('dx-pass').addEventListener('click', nextPerson);
+        document.getElementById('dx-like').addEventListener('click', nextPerson);
+        if (canModal) {
+            var info = document.getElementById('dx-info');
+            info.addEventListener('click', openModal);
+            info.addEventListener('keydown', function (e) {
+                if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openModal(); }
+            });
+            document.getElementById('dx-modal-close').addEventListener('click', closeModal);
+            document.getElementById('dx-modal-backdrop').addEventListener('click', closeModal);
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape') closeModal();
+            });
+        }
+        render();
+    }
+})();
+</script>
+</body>
+</html>
+</th:block>
+</body>
+</html>
