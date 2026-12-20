@@ -7,6 +7,7 @@ import java.util.List;
 public interface IUserService {
     List<AppUser> getAllUsers();
     List<AppUser> searchUsers(String keyword);
+    List<AppUser> getDiscoverProfiles();
     AppUser getUserById(Long id);
     AppUser addUser(AppUser user);
     AppUser updateUser(AppUser user);

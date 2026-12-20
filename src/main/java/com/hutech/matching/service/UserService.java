@@ -9,6 +9,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -39,6 +40,22 @@ public class UserService implements IUserService {
             return userRepository.findAll();
         }
         return userRepository.findByFullNameContainingIgnoreCase(keyword.trim());
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<AppUser> getDiscoverProfiles() {
+        List<AppUser> users = new ArrayList<>(userRepository.findAll());
+        for (AppUser user : users) {
+            // Khởi tạo lazy photos (và goal) trong transaction để Thymeleaf đọc được sau khi đóng session
+            user.getPhotos().size();
+            if (user.getGoal() != null) {
+                user.getGoal().getName();
+            }
+        }
+        // Hồ sơ có ảnh đứng trước; giữ nguyên thứ tự tương đối trong từng nhóm
+        users.sort((a, b) -> Boolean.compare(hasPhoto(b), hasPhoto(a)));
+        return users;
     }
 
     @Override
@@ -92,5 +109,9 @@ public class UserService implements IUserService {
         if (user.getBirthDate() != null && user.getAge() < MIN_AGE) {
             throw new BusinessException("birthDate", "Người dùng phải đủ " + MIN_AGE + " tuổi");
         }
+    }
+
+    private boolean hasPhoto(AppUser user) {
+        return user.getPhotos() != null && !user.getPhotos().isEmpty();
     }
 }
