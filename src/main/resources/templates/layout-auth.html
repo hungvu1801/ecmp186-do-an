@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title layout:title-pattern="$CONTENT_TITLE | Matching">Matching</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap">
+    <link rel="stylesheet" th:href="@{/css/theme.css}">
+    <link rel="stylesheet" th:href="@{/css/auth.css}">
+</head>
+<body class="auth-page">
+<div class="auth-page__glow auth-page__glow--crimson" aria-hidden="true"></div>
+<div class="auth-page__glow auth-page__glow--blue" aria-hidden="true"></div>
+<main class="auth-page__main">
+    <section layout:fragment="content"></section>
+</main>
+<footer class="auth-footer">
+    <a href="#">Chính sách riêng tư</a>
+    <a href="#">Điều khoản dịch vụ</a>
+    <span>© 2024 Lumina Glass</span>
+</footer>
+<th:block layout:fragment="scripts"></th:block>
+</body>
+</html>

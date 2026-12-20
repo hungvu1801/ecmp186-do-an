@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout-auth}">
+<head><title>Đăng nhập</title></head>
+<body>
+<section layout:fragment="content">
+    <div class="auth-card">
+        <div class="auth-brand">
+            <svg class="auth-brand__icon" viewBox="0 0 24 24" aria-hidden="true">
+                <defs>
+                    <linearGradient id="heartGrad" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0" stop-color="#f6a5d1"/><stop offset="1" stop-color="#d4c2ff"/>
+                    </linearGradient>
+                </defs>
+                <path fill="url(#heartGrad)" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.7 4.8 6.2 4.8c2 0 3.5 1.1 4.3 2.4l1.5 2.2 1.5-2.2c.8-1.3 2.3-2.4 4.3-2.4 3.5 0 5.3 3.6 3.8 7C19.5 16.4 12 21 12 21z"/>
+            </svg>
+            <span class="auth-brand__name">MatchLove</span>
+        </div>
+        <h1 class="auth-card__title">Chào mừng trở lại!</h1>
+        <p class="auth-card__subtitle">Đăng nhập để tiếp tục hành trình của bạn</p>
+
+        <button type="button" class="auth-social" disabled title="Sắp ra mắt">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="#4285F4" d="M22.5 12.2c0-.8-.1-1.4-.2-2H12v3.8h5.9a5 5 0 0 1-2.2 3.3v2.7h3.5c2.1-1.9 3.3-4.7 3.3-7.8z"/>
+                <path fill="#34A853" d="M12 23c3 0 5.5-1 7.2-2.7l-3.5-2.7c-1 .7-2.2 1.1-3.7 1.1-2.9 0-5.3-1.9-6.2-4.5H2.2v2.8A11 11 0 0 0 12 23z"/>
+                <path fill="#FBBC05" d="M5.8 14.2a6.6 6.6 0 0 1 0-4.4V7H2.2a11 11 0 0 0 0 10z"/>
+                <path fill="#EA4335" d="M12 5.4c1.6 0 3.1.6 4.3 1.7l3.2-3.2A11 11 0 0 0 2.2 7l3.6 2.8C6.7 7.3 9.1 5.4 12 5.4z"/>
+            </svg>
+            Tiếp tục với Google
+        </button>
+
+        <div class="auth-divider" role="separator"><span>Hoặc</span></div>
+
+        <form th:action="@{/login}" th:object="${loginForm}" method="post" novalidate class="auth-form" id="login-form">
+            <div class="auth-alert" role="alert" th:if="${#fields.hasGlobalErrors()}">
+                <p th:each="e : ${#fields.globalErrors()}" th:text="${e}"></p>
+            </div>
+
+            <div class="auth-field" th:classappend="${#fields.hasErrors('identifier')} ? 'auth-field--invalid'">
+                <label class="auth-field__label" for="identifier">Tên đăng nhập hoặc email</label>
+                <input class="auth-field__input" id="identifier" type="text" th:field="*{identifier}"
+                       placeholder="name@example.com" maxlength="254" autocomplete="username"
+                       autocapitalize="none" spellcheck="false"
+                       th:attr="aria-invalid=${#fields.hasErrors('identifier')},aria-describedby=${#fields.hasErrors('identifier')} ? 'identifier-error'">
+                <p class="invalid" id="identifier-error" th:if="${#fields.hasErrors('identifier')}"
+                   th:errors="*{identifier}"></p>
+            </div>
+
+            <div class="auth-field" th:classappend="${#fields.hasErrors('password')} ? 'auth-field--invalid'">
+                <div class="auth-field__row">
+                    <label class="auth-field__label" for="password">Mật khẩu</label>
+                    <a class="auth-field__link" href="#">Quên mật khẩu?</a>
+                </div>
+                <div class="auth-field__control">
+                    <!-- name/id viết tay thay vì th:field để chắc chắn không bao giờ render lại value -->
+                    <input class="auth-field__input" id="password" name="password" type="password"
+                           placeholder="••••••••" maxlength="72" autocomplete="current-password"
+                           th:attr="aria-invalid=${#fields.hasErrors('password')},aria-describedby=${#fields.hasErrors('password')} ? 'password-error'">
+                    <button type="button" class="auth-field__toggle" data-toggle-password="password"
+                            aria-label="Hiện mật khẩu" aria-pressed="false">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+                    </button>
+                </div>
+                <p class="invalid" id="password-error" th:if="${#fields.hasErrors('password')}"
+                   th:errors="*{password}"></p>
+            </div>
+
+            <button type="submit" class="btn btn-cta">
+                Đăng nhập
+                <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.7 4.8 6.2 4.8c2 0 3.5 1.1 4.3 2.4l1.5 2.2 1.5-2.2c.8-1.3 2.3-2.4 4.3-2.4 3.5 0 5.3 3.6 3.8 7C19.5 16.4 12 21 12 21z"/></svg>
+            </button>
+        </form>
+
+        <p class="auth-card__alt">Chưa có tài khoản? <a href="#">Đăng ký</a></p>
+    </div>
+</section>
+<th:block layout:fragment="scripts">
+    <script th:src="@{/js/auth-form.js}" defer></script>
+</th:block>
+</body>
+</html>
