@@ -1,0 +1,69 @@
+/* Premium Current Plan overrides (Figma node 2:6097 - Dark Mode).
+ * Reuses layout, structure, typography, and component classes from premium-benefits.css.
+ */
+
+.premium-screen.premium-current-plan {
+  --pb-surface: rgba(17, 19, 24, 0.6);
+  --pb-surface-card: rgba(25, 28, 32, 0.4);
+  --pb-surface-gold: rgba(30, 32, 36, 0.6);
+  --pb-surface-avatar: #333539;
+  --pb-line: rgba(255, 255, 255, 0.1);
+  --pb-line-card: rgba(255, 255, 255, 0.05);
+  --pb-plus: #ffb2bc;
+  --pb-plus-bg: rgba(255, 178, 188, 0.2);
+  --pb-platinum: #8cd2ff;
+  --pb-platinum-bg: rgba(140, 210, 255, 0.2);
+  --pb-popular-ink: #ffffff;
+  --pb-popular-end: #004d67;
+  --pb-cta-end: #5ccafc;
+  --pcp-title-start: #ff7480;
+
+  background:
+    radial-gradient(ellipse 140% 115% at 0% 0%, rgba(185, 0, 52, 0.1) 0%, rgba(185, 0, 52, 0) 50%),
+    radial-gradient(ellipse 140% 115% at 100% 0%, rgba(138, 42, 185, 0.1) 0%, rgba(138, 42, 185, 0) 50%),
+    radial-gradient(ellipse 140% 115% at 100% 100%, rgba(92, 202, 252, 0.1) 0%, rgba(92, 202, 252, 0) 50%),
+    radial-gradient(ellipse 140% 115% at 0% 100%, rgba(255, 116, 128, 0.1) 0%, rgba(255, 116, 128, 0) 50%),
+    var(--pb-bg);
+}
+
+/* Blurred simulated backdrop color deltas */
+.premium-current-plan .premium-bg-brand {
+  background: linear-gradient(90deg, var(--pcp-title-start) 0%, var(--pb-gold) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.premium-current-plan .premium-bg-photo {
+  background: #333539;
+}
+
+/* Faint footer layer behind modal overlay */
+.premium-current-plan .premium-page-footer {
+  opacity: 0.4;
+}
+
+/* Modal title uses warmer coral-to-lavender gradient */
+.premium-current-plan h1.premium-title {
+  background: linear-gradient(90deg, var(--pcp-title-start) 0%, var(--pb-gold) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Feature list alignment: match Figma's inner spacing on Plus and Platinum */
+.premium-current-plan .premium-card {
+  padding: 33px clamp(20px, 2.2vw, 33px);
+}
+
+.premium-current-plan .premium-card.is-gold {
+  padding: 34px clamp(20px, 2.2vw, 34px);
+}
+
+.premium-current-plan .premium-card.is-gold .premium-includes {
+  border-top-color: rgba(231, 175, 255, 0.1);
+}
+
+.premium-current-plan .premium-card.is-platinum .premium-includes {
+  border-top-color: rgba(140, 210, 255, 0.1);
+}

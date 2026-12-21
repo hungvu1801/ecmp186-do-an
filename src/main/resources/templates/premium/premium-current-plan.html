@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <title>Upgrade Your Experience</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@700;800&amp;display=swap">
+    <link rel="stylesheet" th:href="@{/css/premium-benefits.css}">
+    <link rel="stylesheet" th:href="@{/css/premium-current-plan.css}">
+</head>
+<body>
+<section layout:fragment="content" class="premium-screen premium-current-plan">
+    <div class="premium-bg" aria-hidden="true">
+        <div class="premium-bg-header">
+            <span class="premium-bg-brand">The Ethereal Atrium</span>
+            <div class="premium-bg-actions">
+                <span class="premium-bg-avatar"></span>
+                <span class="premium-bg-avatar"></span>
+            </div>
+        </div>
+        <div class="premium-bg-grid">
+            <div class="premium-bg-photo"></div>
+            <div class="premium-bg-photo"></div>
+            <div class="premium-bg-photo"></div>
+            <div class="premium-bg-bar"></div>
+            <div class="premium-bg-bar"></div>
+        </div>
+    </div>
+
+    <footer class="premium-page-footer" aria-hidden="true">
+        <div class="premium-page-footer-links">
+            <span>Privacy Policy</span>
+            <span>Terms of Service</span>
+            <span>Safety Tips</span>
+            <span>Help Center</span>
+        </div>
+        <p class="premium-page-footer-copy">&copy; 2024 The Ethereal Atrium. Designed for Connection.</p>
+    </footer>
+
+    <div class="premium-overlay">
+        <div class="premium-modal" role="dialog" aria-modal="true" aria-labelledby="premium-current-plan-title">
+            <button class="premium-close" type="button" aria-label="Close">
+                <img th:src="@{/assets/premium-current-plan/icon-close.svg}" alt="">
+            </button>
+
+            <header class="premium-header">
+                <h1 class="premium-title" id="premium-current-plan-title">Upgrade Your Experience</h1>
+                <p class="premium-subtitle">Make more meaningful connections</p>
+            </header>
+
+            <div class="premium-grid">
+                <article class="premium-card"
+                         th:each="tier : ${tiers}"
+                         th:classappend="${tier.themeClass}">
+                    <span class="premium-popular"
+                          th:if="${tier.popularBadge != null}"
+                          th:text="${tier.popularBadge}">Most Popular</span>
+
+                    <div class="premium-card-head">
+                        <div class="premium-badges">
+                            <span class="premium-tier-pill" th:text="${tier.tierLabel}">Tier 1</span>
+                        </div>
+                        <h2 class="premium-card-title" th:text="${tier.name}">Atrium Plus</h2>
+                    </div>
+
+                    <ul class="premium-benefits">
+                        <li class="premium-benefit"
+                            th:each="benefit : ${tier.benefits}"
+                            th:classappend="${benefit.highlighted} ? 'is-highlight'">
+                            <span class="premium-benefit-icon">
+                                <img th:src="@{/assets/premium-current-plan/{icon}(icon=${benefit.icon})}" alt="">
+                            </span>
+                            <span th:text="${benefit.text}">Unlimited likes</span>
+                        </li>
+                        <li class="premium-includes"
+                            th:if="${tier.includedNote != null}"
+                            th:text="${tier.includedNote}">Includes Plus</li>
+                    </ul>
+
+                    <button class="premium-btn"
+                            type="button"
+                            th:text="${tier.buttonLabel}">Select Plan</button>
+                </article>
+            </div>
+
+            <nav class="premium-footer-links" aria-label="Legal">
+                <a href="#">Terms of Service</a>
+                <a href="#">Privacy Policy</a>
+            </nav>
+        </div>
+    </div>
+</section>
+</body>
+</html>
