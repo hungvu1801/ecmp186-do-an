@@ -70,7 +70,7 @@
                     aria-expanded="false"
                     aria-controls="account-menu">
                 <span class="avatar">
-                    <img th:src="${currentUser != null and currentUser.avatarUrl != null ? currentUser.avatarUrl : '/images/avatar-default.png'}"
+                    <img th:src="${currentUser != null and currentUser.avatarUrl != null} ? ${currentUser.avatarUrl} : @{/images/avatar-default.png}"
                          th:alt="${currentUser != null ? currentUser.fullName : 'Ảnh đại diện'}"
                          width="32" height="32">
                 </span>
@@ -79,7 +79,7 @@
             <div id="account-menu" class="dropdown-menu account-menu" role="menu" aria-label="Tài khoản" hidden>
                 <div class="account-summary">
                     <span class="account-avatar">
-                        <img th:src="${currentUser != null and currentUser.avatarUrl != null ? currentUser.avatarUrl : '/images/avatar-default.png'}"
+                        <img th:src="${currentUser != null and currentUser.avatarUrl != null} ? ${currentUser.avatarUrl} : @{/images/avatar-default.png}"
                              alt=""
                              width="56" height="56">
                     </span>
