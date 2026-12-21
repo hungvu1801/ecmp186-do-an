@@ -2,12 +2,15 @@ com\hutech\matching\exception\GlobalExceptionHandler.class
 com\hutech\matching\repository\UserRepository.class
 com\hutech\matching\service\IUserService.class
 com\hutech\matching\config\DataSeeder.class
+com\hutech\matching\controller\PremiumController$TierBenefit.class
 com\hutech\matching\repository\RelationshipGoalRepository.class
 com\hutech\matching\controller\BoostPackController.class
+com\hutech\matching\controller\PremiumController$PremiumTier.class
 com\hutech\matching\controller\HomeController.class
 com\hutech\matching\model\AppUser.class
 com\hutech\matching\exception\ResourceNotFoundException.class
 com\hutech\matching\controller\BoostPackController$FeaturedBoost.class
+com\hutech\matching\controller\PremiumController.class
 com\hutech\matching\controller\UserController.class
 com\hutech\matching\controller\GoalController.class
 com\hutech\matching\repository\PhotoRepository.class

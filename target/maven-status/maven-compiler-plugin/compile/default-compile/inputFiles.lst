@@ -2,6 +2,7 @@ D:\ecmp186-do-an\src\main\java\com\hutech\matching\config\DataSeeder.java
 D:\ecmp186-do-an\src\main\java\com\hutech\matching\controller\BoostPackController.java
 D:\ecmp186-do-an\src\main\java\com\hutech\matching\controller\GoalController.java
 D:\ecmp186-do-an\src\main\java\com\hutech\matching\controller\HomeController.java
+D:\ecmp186-do-an\src\main\java\com\hutech\matching\controller\PremiumController.java
 D:\ecmp186-do-an\src\main\java\com\hutech\matching\controller\UserController.java
 D:\ecmp186-do-an\src\main\java\com\hutech\matching\exception\BusinessException.java
 D:\ecmp186-do-an\src\main\java\com\hutech\matching\exception\GlobalExceptionHandler.java
