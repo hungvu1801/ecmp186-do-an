@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <title>Stand Out</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Plus+Jakarta+Sans:wght@700;800&amp;display=swap">
+    <link rel="stylesheet" th:href="@{/css/boost-packs.css}">
+</head>
+<body>
+<section layout:fragment="content" class="boost-screen">
+    <div class="boost-bg" aria-hidden="true">
+        <div class="boost-grid">
+            <div class="boost-photo" th:each="photo : ${explorePhotos}">
+                <img th:src="@{/assets/boost-packs/{name}(name=${photo})}" alt="">
+            </div>
+        </div>
+    </div>
+
+    <header class="boost-top">
+        <span class="boost-logo">Aura</span>
+        <div class="boost-top-icons">
+            <img th:src="@{/assets/boost-packs/icon-header-a.svg}" alt="">
+            <img th:src="@{/assets/boost-packs/icon-header-b.svg}" alt="">
+        </div>
+    </header>
+
+    <nav class="boost-bottom" aria-label="Primary">
+        <div class="boost-tab">
+            <img th:src="@{/assets/boost-packs/nav-discover.svg}" alt="">
+            <span>Discover</span>
+        </div>
+        <div class="boost-tab">
+            <img th:src="@{/assets/boost-packs/nav-matches.svg}" alt="">
+            <span>Matches</span>
+        </div>
+        <div class="boost-tab boost-tab-boost">
+            <span class="boost-fab">
+                <img th:src="@{/assets/boost-packs/nav-boost.svg}" alt="">
+            </span>
+        </div>
+        <div class="boost-tab">
+            <img th:src="@{/assets/boost-packs/nav-profile.svg}" alt="">
+            <span>Profile</span>
+        </div>
+    </nav>
+
+    <div class="boost-overlay">
+        <div class="boost-modal-wrap">
+            <button class="boost-close" type="button" aria-label="Close">
+                <img th:src="@{/assets/boost-packs/icon-close.svg}" alt="">
+            </button>
+            <div class="boost-modal">
+                <div class="boost-glow" aria-hidden="true"></div>
+                <div class="boost-badge">
+                    <img th:src="@{/assets/boost-packs/icon-bolt.svg}" alt="">
+                </div>
+                <h1 class="boost-title">Stand Out</h1>
+                <p class="boost-lead">Put your profile at the top in your area for<br>30 minutes and get more matches!</p>
+
+                <div class="boost-picker">
+                    <button class="boost-arrow" type="button" aria-label="Previous">
+                        <img th:src="@{/assets/boost-packs/icon-chevron-left.svg}" alt="">
+                    </button>
+                    <div class="boost-pack">
+                        <span class="boost-save" th:text="${pack.savings}">SAVE 30%</span>
+                        <div class="boost-pack-card">
+                            <p class="boost-qty" th:text="${pack.quantity}">5</p>
+                            <p class="boost-qty-label" th:text="${pack.label}">Boosts</p>
+                            <span class="boost-rule"></span>
+                            <p class="boost-price">
+                                <span class="boost-price-value" th:text="${pack.price}">₫116,000</span>
+                                <span class="boost-unit" th:text="${pack.unit}">/boost</span>
+                            </p>
+                        </div>
+                    </div>
+                    <button class="boost-arrow" type="button" aria-label="Next">
+                        <img th:src="@{/assets/boost-packs/icon-chevron-right.svg}" alt="">
+                    </button>
+                </div>
+
+                <div class="boost-dots" aria-hidden="true">
+                    <i></i>
+                    <i class="is-active"></i>
+                    <i></i>
+                </div>
+
+                <button class="boost-cta" type="button">Select</button>
+
+                <div class="boost-upsell">
+                    <div>
+                        <h2 th:text="${goldTitle}">Join Atrium Gold</h2>
+                        <p th:text="${goldDetail}">1 free Boost every month</p>
+                    </div>
+                    <span class="boost-upgrade">
+                        Upgrade
+                        <img th:src="@{/assets/boost-packs/icon-upgrade.svg}" alt="">
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+</body>
+</html>
