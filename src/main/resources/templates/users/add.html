@@ -7,19 +7,59 @@
 <section layout:fragment="content">
     <div class="h-row">
         <div>
+            <p class="eyebrow">Create Profile</p>
             <h1>Thêm người dùng</h1>
         </div>
         <a class="btn btn-ghost" th:href="@{/users}">Về danh sách</a>
     </div>
-    <div class="panel">
-        <form th:action="@{/users/add}" th:object="${user}" method="post" novalidate>
+
+    <form th:action="@{/users/add}" th:object="${user}" method="post" novalidate class="atrium-grid">
+        <div class="atrium-main">
             <div th:replace="~{users/_form :: fields}"></div>
             <div class="form-actions">
-                <button type="submit" class="btn btn-grad">Lưu</button>
-                <a th:href="@{/users}" class="btn btn-ghost">Hủy</a>
+                <button type="submit" class="btn btn-grad btn-lg">Lưu hồ sơ</button>
+                <a th:href="@{/users}" class="btn btn-ghost btn-lg">Hủy</a>
             </div>
-        </form>
-    </div>
+        </div>
+
+        <aside class="atrium-side">
+            <div class="slots-head">
+                <h2>Photos</h2>
+                <p class="kicker">6 slots</p>
+            </div>
+            <div class="photo-slots">
+                <div class="photo-slot is-filled">
+                    <img class="photo-slot-img" th:src="@{/img/edit-profile/photo.png}" alt="Preview">
+                </div>
+                <div class="photo-slot" th:each="i : ${#numbers.sequence(1,5)}">
+                    <img th:src="@{/img/edit-profile/photo-add.svg}" width="17.5" height="17.5" alt="">
+                </div>
+            </div>
+            <p class="sub">Thêm tối thiểu 2 ảnh để hồ sơ nổi bật hơn.</p>
+
+            <div class="form-section">
+                <div class="slots-head">
+                    <h2>Upgrade to Premium</h2>
+                    <span class="chip-hot">Hot</span>
+                </div>
+                <div class="tier-mini-list">
+                    <div class="tier-mini">
+                        <div><strong>Atrium Plus</strong><small>Unlimited likes</small></div>
+                        <span class="tier-mini-price">₫99,000</span>
+                    </div>
+                    <div class="tier-mini tier-mini-gold">
+                        <div><strong>Atrium Gold</strong><small>See who liked you</small></div>
+                        <span class="tier-mini-price">₫199,000</span>
+                    </div>
+                    <div class="tier-mini tier-mini-platinum">
+                        <div><strong>Atrium Platinum</strong><small>Priority placement</small></div>
+                        <span class="tier-mini-price">₫299,000</span>
+                    </div>
+                </div>
+                <a class="btn btn-outline" th:href="@{/edit-profile}">Xem bản Figma Edit Profile</a>
+            </div>
+        </aside>
+    </form>
 </section>
 </body>
 </html>

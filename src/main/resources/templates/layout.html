@@ -4,47 +4,55 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title layout:title-pattern="$CONTENT_TITLE | Matching">Matching</title>
+    <title layout:title-pattern="$CONTENT_TITLE | The Digital Atrium">The Digital Atrium</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap">
     <link rel="stylesheet" th:href="@{/css/theme.css}">
 </head>
 <body>
 <div class="app">
-<header class="topbar">
-    <a class="brand" th:href="@{/users}">Matching</a>
-    <nav class="nav">
-        <a th:href="@{/users}"
-           th:classappend="${#strings.contains(#httpServletRequest.requestURI, '/users')} ? 'is-active'">Người dùng</a>
-        <a th:href="@{/goals}"
-           th:classappend="${#strings.contains(#httpServletRequest.requestURI, '/goals')} ? 'is-active'">Mục tiêu</a>
-    </nav>
-</header>
-<div class="shell">
-<aside class="rail">
-    <p class="rail-kicker">Quản lý</p>
-    <h2 class="rail-title">Hồ sơ</h2>
-    <nav class="rail-nav">
-        <a th:href="@{/users}"
-           th:classappend="${#strings.contains(#httpServletRequest.requestURI, '/users')} ? 'is-active'">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="16" cy="10" r="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4.8 18c.8-2 2.4-3 4.2-3s3.4 1 4.2 3M14 15.2c1.3-.2 2.6.2 3.6 1.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-            Người dùng
-        </a>
-        <a th:href="@{/goals}"
-           th:classappend="${#strings.contains(#httpServletRequest.requestURI, '/goals')} ? 'is-active'">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg>
-            Mục tiêu
-        </a>
-    </nav>
-    <a class="rail-action" th:href="@{/users/add}">Thêm người dùng</a>
-</aside>
-<main class="stage">
-    <div th:if="${success}" class="flash flash-ok" th:text="${success}"></div>
-    <div th:if="${error}" class="flash flash-bad" th:text="${error}"></div>
-    <section layout:fragment="content"></section>
-</main>
+    <header class="topbar">
+        <div class="topbar-left">
+            <a class="brand" th:href="@{/users}">The Digital Atrium</a>
+            <nav class="nav" aria-label="Điều hướng chính">
+                <a data-nav-prefix="/users" th:href="@{/users}">Người dùng</a>
+                <a data-nav-prefix="/goals" th:href="@{/goals}">Mục tiêu</a>
+                <a data-nav-prefix="/edit-profile" th:href="@{/edit-profile}">Edit Profile</a>
+            </nav>
+        </div>
+        <div class="topbar-right">
+            <div class="topbar-tools">
+                <a class="topbar-icon-btn" th:href="@{/edit-profile}" aria-label="Notifications" title="Edit Profile">
+                    <img th:src="@{/img/edit-profile/nav-bell.svg}" width="16" height="20" alt="">
+                </a>
+                <a class="topbar-icon-btn" th:href="@{/goals}" aria-label="Settings" title="Quản lý mục tiêu">
+                    <img th:src="@{/img/edit-profile/nav-settings.svg}" width="20.1" height="20" alt="">
+                </a>
+            </div>
+            <a class="topbar-avatar" th:href="@{/edit-profile}" title="Edit Profile (Figma 2:4817)">
+                <img th:src="@{/img/edit-profile/avatar.png}" alt="Avatar">
+            </a>
+        </div>
+    </header>
+    <div class="shell">
+        <main class="stage">
+            <div th:if="${success}" class="flash flash-ok" th:text="${success}"></div>
+            <div th:if="${error}" class="flash flash-bad" th:text="${error}"></div>
+            <section layout:fragment="content"></section>
+        </main>
+    </div>
 </div>
-</div>
+<script>
+    (function () {
+        var path = window.location.pathname || '';
+        document.querySelectorAll('[data-nav-prefix]').forEach(function (link) {
+            var prefix = link.getAttribute('data-nav-prefix');
+            if (prefix && path.indexOf(prefix) === 0) {
+                link.classList.add('is-active');
+            }
+        });
+    })();
+</script>
 </body>
 </html>

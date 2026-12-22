@@ -5,7 +5,8 @@
 <head><title>Lỗi</title></head>
 <body>
 <section layout:fragment="content">
-    <div class="panel">
+    <div class="panel error-box">
+        <p class="eyebrow">The Digital Atrium</p>
         <h1>Lỗi <span th:text="${status}"></span></h1>
         <p class="sub" th:text="${message}"></p>
         <a class="btn btn-grad" th:href="@{/users}">Về danh sách người dùng</a>

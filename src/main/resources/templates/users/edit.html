@@ -7,20 +7,64 @@
 <section layout:fragment="content">
     <div class="h-row">
         <div>
+            <p class="eyebrow">Edit Profile</p>
             <h1>Sửa người dùng #<span th:text="${user.id}"></span></h1>
         </div>
         <a class="btn btn-ghost" th:href="@{/users}">Về danh sách</a>
     </div>
-    <div class="panel">
-        <form th:action="@{/users/edit}" th:object="${user}" method="post" novalidate>
+
+    <form th:action="@{/users/edit}" th:object="${user}" method="post" novalidate class="atrium-grid">
+        <div class="atrium-main">
             <input type="hidden" th:field="*{id}"/>
             <div th:replace="~{users/_form :: fields}"></div>
             <div class="form-actions">
-                <button type="submit" class="btn btn-grad">Cập nhật</button>
-                <a th:href="@{/users}" class="btn btn-ghost">Hủy</a>
+                <button type="submit" class="btn btn-grad btn-lg">Save Changes</button>
+                <a th:href="@{/users}" class="btn btn-ghost btn-lg">Cancel</a>
             </div>
-        </form>
-    </div>
+        </div>
+
+        <aside class="atrium-side">
+            <div class="slots-head">
+                <h2>Photos</h2>
+                <p class="kicker">6 slots</p>
+            </div>
+            <div class="photo-slots">
+                <div class="photo-slot is-filled" th:each="p : ${user.photos}">
+                    <span class="photo-slot-badge" th:if="${p.primaryPhoto}">Primary</span>
+                    <span class="photo-slot-url" th:text="${p.url}"></span>
+                </div>
+                <th:block th:if="${#lists.size(user.photos) < 6}">
+                    <div class="photo-slot"
+                         th:each="i : ${#numbers.sequence(1, 6 - #lists.size(user.photos))}">
+                        <img th:src="@{/img/edit-profile/photo-add.svg}" width="17.5" height="17.5" alt="">
+                    </div>
+                </th:block>
+            </div>
+            <p class="sub">Add at least 2 photos to stand out.</p>
+
+            <div class="form-section">
+                <div class="slots-head">
+                    <h2>Upgrade to Premium</h2>
+                    <span class="chip-hot">Hot</span>
+                </div>
+                <div class="tier-mini-list">
+                    <div class="tier-mini">
+                        <div><strong>Atrium Plus</strong><small>Unlimited likes</small></div>
+                        <span class="tier-mini-price">₫99,000</span>
+                    </div>
+                    <div class="tier-mini tier-mini-gold">
+                        <div><strong>Atrium Gold</strong><small>See who liked you</small></div>
+                        <span class="tier-mini-price">₫199,000</span>
+                    </div>
+                    <div class="tier-mini tier-mini-platinum">
+                        <div><strong>Atrium Platinum</strong><small>Priority placement</small></div>
+                        <span class="tier-mini-price">₫299,000</span>
+                    </div>
+                </div>
+                <a class="btn btn-outline" th:href="@{/edit-profile}">See all benefits</a>
+            </div>
+        </aside>
+    </form>
 </section>
 </body>
 </html>

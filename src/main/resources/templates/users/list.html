@@ -7,6 +7,7 @@
 <section layout:fragment="content">
     <div class="h-row">
         <div>
+            <p class="eyebrow">Discovery &amp; Profiles</p>
             <h1>Danh sách người dùng</h1>
             <p class="sub">Kết nối theo mức độ tương hợp</p>
         </div>
@@ -19,24 +20,40 @@
         <a class="btn btn-ghost" th:href="@{/users}">Hủy</a>
     </form>
 
-    <div class="panel">
+    <div class="panel table-wrap">
         <table>
             <thead>
             <tr>
-                <th>ID</th><th>Họ tên</th><th>Email</th><th>Giới tính</th><th>Tuổi</th>
-                <th>Thành phố</th><th>Mục tiêu (goal_id)</th><th>Ảnh</th><th class="right">Thao tác</th>
+                <th>ID</th>
+                <th>Họ tên</th>
+                <th>Email</th>
+                <th>Giới tính</th>
+                <th>Tuổi</th>
+                <th>Thành phố</th>
+                <th>Mục tiêu (goal_id)</th>
+                <th>Ảnh</th>
+                <th class="right">Thao tác</th>
             </tr>
             </thead>
             <tbody>
             <tr th:each="u : ${users}">
                 <td th:text="${u.id}"></td>
-                <td><a th:href="@{/users/{id}(id=${u.id})}" th:text="${u.fullName}"></a></td>
+                <td>
+                    <a class="user-link" th:href="@{/users/{id}(id=${u.id})}">
+                        <span class="user-badge" th:text="${#strings.isEmpty(u.fullName) ? '?' : #strings.substring(u.fullName, 0, 1)}"></span>
+                        <span th:text="${u.fullName}"></span>
+                    </a>
+                </td>
                 <td th:text="${u.email}"></td>
-                <td th:text="${u.gender.label}"></td>
+                <td><span class="chip chip-muted" th:text="${u.gender.label}"></span></td>
                 <td th:text="${u.age}"></td>
                 <td th:text="${u.city}"></td>
-                <td th:text="${u.goal != null ? u.goal.name + ' (' + u.goal.id + ')' : '(Chưa có)'}"></td>
-                <td th:text="${#lists.size(u.photos)}"></td>
+                <td>
+                    <span class="chip" th:text="${u.goal != null ? u.goal.name + ' (' + u.goal.id + ')' : '(Chưa có)'}"></span>
+                </td>
+                <td>
+                    <span class="chip chip-muted" th:text="${#lists.size(u.photos)}"></span>
+                </td>
                 <td class="right">
                     <div class="actions">
                         <a class="btn btn-sm btn-ghost" th:href="@{/users/edit/{id}(id=${u.id})}">Sửa</a>

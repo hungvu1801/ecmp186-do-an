@@ -7,57 +7,86 @@
 <section layout:fragment="content">
     <div class="h-row">
         <div>
+            <p class="eyebrow">Profile Details</p>
             <h1 th:text="${user.fullName}"></h1>
             <p class="sub" th:text="${user.city}"></p>
         </div>
-        <a class="btn btn-ghost" th:href="@{/users}">Về danh sách</a>
+        <div class="actions">
+            <a class="btn btn-grad" th:href="@{/users/edit/{id}(id=${user.id})}">Sửa hồ sơ</a>
+            <a class="btn btn-ghost" th:href="@{/users}">Về danh sách</a>
+        </div>
     </div>
-    <div class="split">
-        <div class="panel">
-            <span class="chip" th:text="${user.goal != null ? user.goal.name : '(Chưa có)'}"></span>
-            <dl class="kv">
-                <div>
-                    <dt>ID</dt>
-                    <dd th:text="${user.id}"></dd>
+
+    <div class="atrium-grid">
+        <div class="atrium-main">
+            <div class="panel">
+                <div class="slots-head">
+                    <h2>Basic Information</h2>
+                    <span class="chip" th:text="${user.goal != null ? user.goal.name : '(Chưa có)'}"></span>
                 </div>
-                <div>
-                    <dt>Email</dt>
-                    <dd th:text="${user.email}"></dd>
-                </div>
-                <div>
-                    <dt>Giới tính</dt>
-                    <dd th:text="${user.gender.label}"></dd>
-                </div>
-                <div>
-                    <dt>Tuổi</dt>
-                    <dd th:text="${user.age}"></dd>
-                </div>
-                <div>
-                    <dt>Thành phố</dt>
-                    <dd th:text="${user.city}"></dd>
-                </div>
-                <div>
-                    <dt>Mục tiêu (N:1)</dt>
-                    <dd th:text="${user.goal != null ? user.goal.name : '(Chưa có)'}"></dd>
-                </div>
-            </dl>
-            <p><strong>Giới thiệu</strong></p>
-            <p th:text="${user.bio}"></p>
+                <dl class="kv">
+                    <div>
+                        <dt>ID</dt>
+                        <dd th:text="${user.id}"></dd>
+                    </div>
+                    <div>
+                        <dt>Email</dt>
+                        <dd th:text="${user.email}"></dd>
+                    </div>
+                    <div>
+                        <dt>Giới tính</dt>
+                        <dd th:text="${user.gender.label}"></dd>
+                    </div>
+                    <div>
+                        <dt>Tuổi</dt>
+                        <dd th:text="${user.age}"></dd>
+                    </div>
+                    <div>
+                        <dt>Thành phố</dt>
+                        <dd th:text="${user.city}"></dd>
+                    </div>
+                    <div>
+                        <dt>Mục tiêu (N:1)</dt>
+                        <dd th:text="${user.goal != null ? user.goal.name : '(Chưa có)'}"></dd>
+                    </div>
+                </dl>
+            </div>
+
+            <div class="panel">
+                <h2>Giới thiệu</h2>
+                <p class="sub" th:text="${user.bio != null and user.bio != '' ? user.bio : 'Chưa cập nhật giới thiệu.'}"></p>
+            </div>
         </div>
-        <div class="panel">
-            <h2>Ảnh hồ sơ (1:N - bảng photos)</h2>
-            <table>
-                <thead><tr><th>ID</th><th>URL</th><th>Ảnh chính</th></tr></thead>
-                <tbody>
-                <tr th:each="p : ${user.photos}">
-                    <td th:text="${p.id}"></td>
-                    <td th:text="${p.url}"></td>
-                    <td th:text="${p.primaryPhoto ? '✔' : ''}"></td>
-                </tr>
-                <tr th:if="${#lists.isEmpty(user.photos)}"><td colspan="3" class="sub">Chưa có ảnh</td></tr>
-                </tbody>
-            </table>
-        </div>
+
+        <aside class="atrium-side">
+            <div class="slots-head">
+                <h2>Photos</h2>
+                <p class="kicker" th:text="${#lists.size(user.photos) + ' slots'}"></p>
+            </div>
+            <div class="photo-slots">
+                <div class="photo-slot is-filled" th:each="p, stat : ${user.photos}">
+                    <span class="photo-slot-badge" th:if="${p.primaryPhoto}">Primary</span>
+                    <span class="photo-slot-url" th:text="${p.url}"></span>
+                </div>
+                <div class="photo-slot" th:if="${#lists.isEmpty(user.photos)}">
+                    <img th:src="@{/img/edit-profile/photo-add.svg}" width="17.5" height="17.5" alt="">
+                </div>
+            </div>
+            <div class="panel panel-soft" th:if="${!#lists.isEmpty(user.photos)}">
+                <p class="kicker">Bảng photos (1:N)</p>
+                <table>
+                    <thead><tr><th>ID</th><th>URL</th><th>Chính</th></tr></thead>
+                    <tbody>
+                    <tr th:each="p : ${user.photos}">
+                        <td th:text="${p.id}"></td>
+                        <td th:text="${p.url}"></td>
+                        <td th:text="${p.primaryPhoto ? '✔' : ''}"></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="sub" th:if="${#lists.isEmpty(user.photos)}">Người dùng chưa có ảnh hồ sơ.</p>
+        </aside>
     </div>
 </section>
 </body>

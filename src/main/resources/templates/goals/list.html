@@ -7,6 +7,7 @@
 <section layout:fragment="content">
     <div class="h-row">
         <div>
+            <p class="eyebrow">Relationship Goals</p>
             <h1>Mục tiêu kết nối</h1>
             <p class="sub">Những gì người dùng đang tìm</p>
         </div>
@@ -22,28 +23,38 @@
             <div>
                 <input type="text" th:field="*{description}" placeholder="Mô tả">
             </div>
-            <div><button class="btn btn-grad" type="submit">Thêm</button></div>
+            <div>
+                <button class="btn btn-grad" type="submit">Thêm mục tiêu</button>
+            </div>
         </form>
 
-        <table>
-            <thead>
-            <tr><th>ID</th><th>Tên mục tiêu</th><th>Mô tả</th><th>Số người dùng tham chiếu</th><th class="right">Thao tác</th></tr>
-            </thead>
-            <tbody>
-            <tr th:each="g : ${goals}">
-                <td th:text="${g.id}"></td>
-                <td th:text="${g.name}"></td>
-                <td th:text="${g.description}"></td>
-                <td th:text="${counts[g.id]}"></td>
-                <td class="right">
-                    <form th:action="@{/goals/delete/{id}(id=${g.id})}" method="post"
-                          onsubmit="return confirm('Xóa mục tiêu này?')">
-                        <button class="btn btn-sm btn-danger" type="submit">Xóa</button>
-                    </form>
-                </td>
-            </tr>
-            </tbody>
-        </table>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Tên mục tiêu</th>
+                    <th>Mô tả</th>
+                    <th>Số người dùng tham chiếu</th>
+                    <th class="right">Thao tác</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="g : ${goals}">
+                    <td th:text="${g.id}"></td>
+                    <td><span class="chip" th:text="${g.name}"></span></td>
+                    <td th:text="${g.description}"></td>
+                    <td><span class="chip chip-muted" th:text="${counts[g.id]}"></span></td>
+                    <td class="right">
+                        <form th:action="@{/goals/delete/{id}(id=${g.id})}" method="post"
+                              onsubmit="return confirm('Xóa mục tiêu này?')">
+                            <button class="btn btn-sm btn-danger" type="submit">Xóa</button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
     </div>
 </section>
 </body>
