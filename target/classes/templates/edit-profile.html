@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <title>Edit Profile</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;700;800&amp;display=swap">
+    <link rel="stylesheet" th:href="@{/css/edit-profile.css}">
+</head>
+<body>
+<section layout:fragment="content" class="ep">
+    <header class="ep-nav">
+        <div class="ep-nav-left">
+            <a class="ep-brand" th:href="@{/users}">The Digital Atrium</a>
+            <nav class="ep-nav-links" aria-label="Primary">
+                <a th:href="@{/users}">Discover</a>
+                <a href="#messages" data-ep-toast="Messages screen is not yet connected to the backend.">Messages</a>
+                <a th:href="@{/goals}">Matches</a>
+                <a class="is-active" th:href="@{/edit-profile}" aria-current="page">Profile</a>
+            </nav>
+        </div>
+        <div class="ep-nav-right">
+            <div class="ep-nav-tools">
+                <button type="button" class="ep-icon-btn" aria-label="Notifications"
+                        data-ep-toast="No new notifications right now.">
+                    <img th:src="@{/img/edit-profile/nav-bell.svg}" width="16" height="20" alt="">
+                </button>
+                <button type="button" class="ep-icon-btn" aria-label="Settings"
+                        data-ep-toast="Account settings preview.">
+                    <img th:src="@{/img/edit-profile/nav-settings.svg}" width="20.1" height="20" alt="">
+                </button>
+            </div>
+            <span class="ep-avatar">
+                <img th:src="@{${profile.avatarUrl}}" alt="Profile avatar">
+            </span>
+        </div>
+    </header>
+
+    <div class="ep-body" id="top">
+        <form id="epForm" class="ep-grid" novalidate>
+            <div class="ep-form">
+                <section class="ep-block">
+                    <h2 class="ep-title">Basic Information</h2>
+                    <div class="ep-fields">
+                        <div class="ep-field">
+                            <label class="ep-label" for="epName">Name</label>
+                            <input id="epName" name="name" type="text" th:value="${profile.name}" aria-label="Name">
+                        </div>
+                        <div class="ep-field">
+                            <label class="ep-label" for="epEmail">Email</label>
+                            <input id="epEmail" name="email" type="email" th:value="${profile.email}" aria-label="Email">
+                        </div>
+                        <div class="ep-field ep-span">
+                            <span class="ep-label">Birthday</span>
+                            <div class="ep-date">
+                                <div class="ep-select">
+                                    <select id="epBirthDay" name="birthDay" aria-label="Day">
+                                        <option th:each="day : ${days}"
+                                                th:value="${day}"
+                                                th:text="${day}"
+                                                th:selected="${day == profile.birthDay}"></option>
+                                    </select>
+                                    <img th:src="@{/img/edit-profile/chevron.svg}" width="24" height="24" alt="">
+                                </div>
+                                <div class="ep-select">
+                                    <select id="epBirthMonth" name="birthMonth" aria-label="Month">
+                                        <option th:each="month : ${months}"
+                                                th:value="${month}"
+                                                th:text="${month}"
+                                                th:selected="${month == profile.birthMonth}"></option>
+                                    </select>
+                                    <img th:src="@{/img/edit-profile/chevron.svg}" width="24" height="24" alt="">
+                                </div>
+                                <div class="ep-select">
+                                    <select id="epBirthYear" name="birthYear" aria-label="Year">
+                                        <option th:each="year : ${years}"
+                                                th:value="${year}"
+                                                th:text="${year}"
+                                                th:selected="${year == profile.birthYear}"></option>
+                                    </select>
+                                    <img th:src="@{/img/edit-profile/chevron.svg}" width="24" height="24" alt="">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="ep-field ep-span">
+                            <span class="ep-label">Gender</span>
+                            <div class="ep-pills" role="group" aria-label="Gender" data-ep-single="gender">
+                                <button type="button"
+                                        class="ep-pill"
+                                        th:each="option : ${profile.genders}"
+                                        th:text="${option}"
+                                        th:attr="data-value=${option},aria-pressed=${option == profile.gender}"
+                                        th:classappend="${option == profile.gender} ? 'is-selected' : ''"></button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="ep-block ep-block-tight">
+                    <h2 class="ep-title ep-title-sm">Interested in</h2>
+                    <div class="ep-pills" role="group" aria-label="Interested in" data-ep-single="interestedIn">
+                        <button type="button"
+                                class="ep-pill ep-pill-wide"
+                                th:each="option : ${profile.interestedOptions}"
+                                th:text="${option}"
+                                th:attr="data-value=${option},aria-pressed=${option == profile.interestedIn}"
+                                th:classappend="${option == profile.interestedIn} ? 'is-selected' : ''"></button>
+                    </div>
+                </section>
+
+                <section class="ep-block">
+                    <div class="ep-head-row">
+                        <h2 class="ep-title ep-title-sm">Looking for</h2>
+                        <button type="button" class="ep-icon-btn" aria-label="About looking for"
+                                data-ep-toast="Choose the type of connection you want others to see on your profile.">
+                            <img th:src="@{/img/edit-profile/info.svg}" width="20" height="20" alt="">
+                        </button>
+                    </div>
+                    <div class="ep-goals" role="group" aria-label="Looking for" data-ep-single="lookingFor">
+                        <button type="button"
+                                class="ep-goal"
+                                th:each="goal : ${profile.goals}"
+                                th:classappend="${goal.label == profile.lookingFor} ? 'is-selected' : ''"
+                                th:attr="data-value=${goal.label},aria-pressed=${goal.label == profile.lookingFor}">
+                            <span class="ep-goal-emoji" th:text="${goal.emoji}"></span>
+                            <span th:text="${goal.label}"></span>
+                        </button>
+                    </div>
+                </section>
+
+                <section class="ep-block">
+                    <h2 class="ep-title ep-title-sm">Interests</h2>
+                    <div class="ep-tags" id="epTags">
+                        <span class="ep-tag"
+                              th:each="interest : ${profile.interests}"
+                              th:attr="data-interest-label=${interest.label}"
+                              th:classappend="${!interest.removable} ? 'is-plain'">
+                            <img th:src="@{${interest.icon}}" alt="">
+                            <span th:text="${interest.label}"></span>
+                            <button th:if="${interest.removable}" type="button" class="ep-tag-x"
+                                    th:attr="aria-label='Remove ' + ${interest.label}">
+                                <img th:src="@{/img/edit-profile/interest-close.svg}" width="8.17" height="8.17" alt="">
+                            </button>
+                        </span>
+                        <button type="button" class="ep-tag-add" id="epOpenInterests"
+                                aria-label="Add interest" aria-haspopup="dialog" aria-controls="epInterestsModal">
+                            <img th:src="@{/img/edit-profile/interest-add.svg}" width="14" height="14" alt="">
+                        </button>
+                    </div>
+                </section>
+
+                <div class="ep-actions">
+                    <button type="submit" class="ep-save" id="epSaveBtn">Save Changes</button>
+                    <button type="button" class="ep-cancel" id="epCancelBtn">Cancel</button>
+                </div>
+            </div>
+
+            <aside class="ep-side">
+                <div class="ep-head-row ep-photos-head">
+                    <h2 class="ep-title">Photos</h2>
+                    <p class="ep-kicker" id="epPhotoCounter" th:text="${profile.photoSlotLabel}">6 slots</p>
+                </div>
+                <input id="epPhotoInput" type="file" accept="image/*" hidden>
+                <div class="ep-slots" id="epPhotoGrid">
+                    <div class="ep-slot is-filled" data-slot-index="0">
+                        <img class="ep-photo" th:src="@{${profile.photoUrl}}" alt="Profile photo 1">
+                        <button type="button" class="ep-photo-remove" aria-label="Remove photo">
+                            <img th:src="@{/img/edit-profile/photo-remove.svg}" width="24.17" height="24.17" alt="">
+                        </button>
+                    </div>
+                    <div class="ep-slot" th:each="slot : ${emptyPhotoSlots}" th:attr="data-slot-index=${slot}">
+                        <button type="button" class="ep-photo-add" aria-label="Add photo">
+                            <img th:src="@{/img/edit-profile/photo-add.svg}" width="17.5" height="17.5" alt="">
+                        </button>
+                    </div>
+                </div>
+                <p class="ep-hint" id="epPhotoHint">Add at least 2 photos to stand out.</p>
+
+                <section class="ep-premium">
+                    <div class="ep-premium-head">
+                        <h2 class="ep-title">Upgrade to Premium</h2>
+                        <span class="ep-hot">Hot</span>
+                    </div>
+                    <div class="ep-plans" id="epPlans">
+                        <button type="button"
+                                class="ep-plan"
+                                th:each="plan : ${profile.plans}"
+                                th:attr="data-plan-variant=${plan.variant},data-plan-name=${plan.name},aria-pressed='false'"
+                                th:classappend="|ep-plan-${plan.variant}|">
+                            <span class="ep-plan-main">
+                                <span class="ep-plan-icon">
+                                    <img th:src="@{${plan.icon}}" alt="">
+                                </span>
+                                <span class="ep-plan-copy">
+                                    <span class="ep-plan-name" th:text="${plan.name}"></span>
+                                    <span class="ep-plan-desc" th:text="${plan.description}"></span>
+                                </span>
+                            </span>
+                            <span class="ep-plan-price">
+                                <span class="ep-price" th:text="${plan.price}"></span>
+                                <span class="ep-period">per month</span>
+                            </span>
+                        </button>
+                    </div>
+                    <button type="button" class="ep-benefits" id="epOpenBenefits"
+                            aria-haspopup="dialog" aria-controls="epBenefitsModal">See all benefits</button>
+                </section>
+            </aside>
+        </form>
+    </div>
+
+    <!-- Modal 1: Choose your interests (Figma node 2:5975) -->
+    <div class="ep-modal" id="epInterestsModal" role="dialog" aria-modal="true"
+         aria-labelledby="epInterestsTitle" aria-hidden="true">
+        <div class="ep-modal-backdrop" data-ep-close="epInterestsModal"></div>
+        <div class="ep-modal-panel ep-modal-interests">
+            <div class="ep-modal-header">
+                <div class="ep-modal-title-row">
+                    <h2 class="ep-modal-title" id="epInterestsTitle">Choose your interests</h2>
+                    <button type="button" class="ep-modal-close" data-ep-close="epInterestsModal" aria-label="Close">
+                        <img th:src="@{/img/edit-profile/modal/close.svg}" width="14" height="14" alt="">
+                    </button>
+                </div>
+                <div class="ep-modal-search">
+                    <img th:src="@{/img/edit-profile/modal/search.svg}" width="18" height="18" alt="">
+                    <input type="search" id="epInterestSearch" placeholder="Search interests..." aria-label="Search interests">
+                </div>
+            </div>
+            <div class="ep-modal-scroll">
+                <div class="ep-modal-tags" id="epModalTagGrid">
+                    <button type="button" class="ep-modal-tag is-selected" data-label="Music" data-icon="/img/edit-profile/modal/music.svg" aria-pressed="true">
+                        <img th:src="@{/img/edit-profile/modal/music.svg}" width="12" height="18" alt="">
+                        <span>Music</span>
+                    </button>
+                    <button type="button" class="ep-modal-tag" data-label="Travel" data-icon="/img/edit-profile/modal/travel.svg" aria-pressed="false">
+                        <img th:src="@{/img/edit-profile/modal/travel.svg}" width="20" height="20" alt="">
+                        <span>Travel</span>
+                    </button>
+                    <button type="button" class="ep-modal-tag is-selected" data-label="Cooking" data-icon="/img/edit-profile/modal/cooking.svg" aria-pressed="true">
+                        <img th:src="@{/img/edit-profile/modal/cooking.svg}" width="15" height="20" alt="">
+                        <span>Cooking</span>
+                    </button>
+                    <button type="button" class="ep-modal-tag" data-label="Gaming" data-icon="/img/edit-profile/modal/gaming.svg" aria-pressed="false">
+                        <img th:src="@{/img/edit-profile/modal/gaming.svg}" width="19.97" height="14" alt="">
+                        <span>Gaming</span>
+                    </button>
+                    <button type="button" class="ep-modal-tag" data-label="Art" data-icon="/img/edit-profile/modal/art.svg" aria-pressed="false">
+                        <img th:src="@{/img/edit-profile/modal/art.svg}" width="20" height="20" alt="">
+                        <span>Art</span>
+                    </button>
+                    <button type="button" class="ep-modal-tag is-selected" data-label="Fitness" data-icon="/img/edit-profile/modal/fitness.svg" aria-pressed="true">
+                        <img th:src="@{/img/edit-profile/modal/fitness.svg}" width="19.8" height="19.8" alt="">
+                        <span>Fitness</span>
+                    </button>
+                    <button type="button" class="ep-modal-tag" data-label="Photography" data-icon="/img/edit-profile/modal/photography.svg" aria-pressed="false">
+                        <img th:src="@{/img/edit-profile/modal/photography.svg}" width="20" height="18" alt="">
+                        <span>Photography</span>
+                    </button>
+                    <button type="button" class="ep-modal-tag" data-label="Movies" data-icon="/img/edit-profile/modal/movies.svg" aria-pressed="false">
+                        <img th:src="@{/img/edit-profile/modal/movies.svg}" width="20" height="16" alt="">
+                        <span>Movies</span>
+                    </button>
+                    <button type="button" class="ep-modal-tag" data-label="Reading" data-icon="/img/edit-profile/modal/reading.svg" aria-pressed="false">
+                        <img th:src="@{/img/edit-profile/modal/reading.svg}" width="22" height="19.5" alt="">
+                        <span>Reading</span>
+                    </button>
+                    <button type="button" class="ep-modal-tag is-selected" data-label="Coffee" data-icon="/img/edit-profile/modal/coffee.svg" aria-pressed="true">
+                        <img th:src="@{/img/edit-profile/modal/coffee.svg}" width="18" height="18" alt="">
+                        <span>Coffee</span>
+                    </button>
+                    <button type="button" class="ep-modal-tag" data-label="Nature" data-icon="/img/edit-profile/modal/nature.svg" aria-pressed="false">
+                        <img th:src="@{/img/edit-profile/modal/nature.svg}" width="24" height="20" alt="">
+                        <span>Nature</span>
+                    </button>
+                    <button type="button" class="ep-modal-tag" data-label="Pets" data-icon="/img/edit-profile/modal/pets.svg" aria-pressed="false">
+                        <img th:src="@{/img/edit-profile/modal/pets.svg}" width="20" height="19" alt="">
+                        <span>Pets</span>
+                    </button>
+                    <button type="button" class="ep-modal-tag" data-label="Yoga" data-icon="/img/edit-profile/modal/yoga.svg" aria-pressed="false">
+                        <img th:src="@{/img/edit-profile/modal/yoga.svg}" width="18" height="16" alt="">
+                        <span>Yoga</span>
+                    </button>
+                    <button type="button" class="ep-modal-tag" data-label="Wine" data-icon="/img/edit-profile/modal/wine.svg" aria-pressed="false">
+                        <img th:src="@{/img/edit-profile/modal/wine.svg}" width="12" height="18" alt="">
+                        <span>Wine</span>
+                    </button>
+                    <button type="button" class="ep-modal-tag" data-label="Coding" data-icon="/img/edit-profile/modal/coding.svg" aria-pressed="false">
+                        <img th:src="@{/img/edit-profile/modal/coding.svg}" width="20" height="12" alt="">
+                        <span>Coding</span>
+                    </button>
+                    <button type="button" class="ep-modal-tag is-selected" data-label="Dancing" data-icon="/img/edit-profile/modal/dancing.svg" aria-pressed="true">
+                        <img th:src="@{/img/edit-profile/modal/dancing.svg}" width="19.85" height="19.75" alt="">
+                        <span>Dancing</span>
+                    </button>
+                </div>
+            </div>
+            <div class="ep-modal-footer">
+                <p class="ep-modal-count" id="epModalSelectedCount">5 interests selected</p>
+                <div class="ep-modal-actions">
+                    <button type="button" class="ep-modal-skip" data-ep-close="epInterestsModal">Skip</button>
+                    <button type="button" class="ep-modal-save" id="epApplyInterests">Save Changes</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 2: Premium Benefits (Figma node 2:6097) -->
+    <div class="ep-modal" id="epBenefitsModal" role="dialog" aria-modal="true"
+         aria-labelledby="epBenefitsTitle" aria-hidden="true">
+        <div class="ep-modal-backdrop" data-ep-close="epBenefitsModal"></div>
+        <div class="ep-modal-panel ep-modal-benefits">
+            <button type="button" class="ep-modal-close ep-modal-close-abs" data-ep-close="epBenefitsModal" aria-label="Close">
+                <img th:src="@{/img/edit-profile/modal/close.svg}" width="14" height="14" alt="">
+            </button>
+            <div class="ep-benefits-head">
+                <h2 class="ep-benefits-title" id="epBenefitsTitle">Upgrade Your Experience</h2>
+                <p class="ep-benefits-sub">Make more meaningful connections</p>
+            </div>
+            <div class="ep-tiers">
+                <article class="ep-tier">
+                    <div class="ep-tier-head">
+                        <span class="ep-tier-badge ep-tier-badge-plus">Tier 1</span>
+                        <h3>Atrium Plus</h3>
+                    </div>
+                    <ul class="ep-tier-list">
+                        <li>
+                            <img th:src="@{/img/edit-profile/modal/benefit-likes.svg}" width="16.67" height="15.29" alt="">
+                            <span>Unlimited likes</span>
+                        </li>
+                        <li>
+                            <img th:src="@{/img/edit-profile/modal/benefit-passport.svg}" width="16.67" height="16.67" alt="">
+                            <span>Passport (change location)</span>
+                        </li>
+                        <li>
+                            <img th:src="@{/img/edit-profile/modal/benefit-controls.svg}" width="15" height="20" alt="">
+                            <span>Profile controls</span>
+                        </li>
+                    </ul>
+                    <button type="button" class="ep-tier-btn" data-select-plan="plus">Select Plan</button>
+                </article>
+
+                <article class="ep-tier ep-tier-featured">
+                    <span class="ep-tier-popular">Most Popular</span>
+                    <div class="ep-tier-head">
+                        <span class="ep-tier-badge ep-tier-badge-gold">Tier 2</span>
+                        <h3>Atrium Gold</h3>
+                    </div>
+                    <ul class="ep-tier-list">
+                        <li class="is-highlight">
+                            <img th:src="@{/img/edit-profile/modal/benefit-eye.svg}" width="18.33" height="12.5" alt="">
+                            <span>See who liked you</span>
+                        </li>
+                        <li>
+                            <img th:src="@{/img/edit-profile/modal/benefit-picks.svg}" width="16.67" height="15.83" alt="">
+                            <span>Daily Top Picks</span>
+                        </li>
+                        <li>
+                            <img th:src="@{/img/edit-profile/modal/benefit-superlike.svg}" width="13.33" height="16.67" alt="">
+                            <span>5 Super Likes per week</span>
+                        </li>
+                        <li>
+                            <img th:src="@{/img/edit-profile/modal/benefit-boost.svg}" width="16.48" height="16.48" alt="">
+                            <span>1 Boost per month</span>
+                        </li>
+                        <li class="ep-tier-inc ep-tier-inc-gold">Includes Plus</li>
+                    </ul>
+                    <button type="button" class="ep-tier-btn" data-select-plan="gold">Select Plan</button>
+                </article>
+
+                <article class="ep-tier">
+                    <div class="ep-tier-head">
+                        <span class="ep-tier-badge ep-tier-badge-platinum">Tier 3</span>
+                        <h3>Atrium Platinum</h3>
+                    </div>
+                    <ul class="ep-tier-list">
+                        <li class="is-highlight">
+                            <img th:src="@{/img/edit-profile/modal/benefit-priority.svg}" width="3.33" height="15" alt="">
+                            <span>Priority placement</span>
+                        </li>
+                        <li>
+                            <img th:src="@{/img/edit-profile/modal/benefit-message.svg}" width="16.67" height="16.67" alt="">
+                            <span>Message before matching</span>
+                        </li>
+                        <li>
+                            <img th:src="@{/img/edit-profile/modal/benefit-sent.svg}" width="16.67" height="17.08" alt="">
+                            <span>See likes you’ve sent</span>
+                        </li>
+                        <li class="ep-tier-inc ep-tier-inc-platinum">Includes Gold &amp; Plus</li>
+                    </ul>
+                    <button type="button" class="ep-tier-btn" data-select-plan="platinum">Select Plan</button>
+                </article>
+            </div>
+            <div class="ep-benefits-links">
+                <a href="#terms" data-ep-toast="Terms of Service preview.">Terms of Service</a>
+                <a href="#privacy" data-ep-toast="Privacy Policy preview.">Privacy Policy</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="ep-toast" id="epToast" role="status" aria-live="polite" hidden></div>
+
+    <script th:src="@{/js/edit-profile.js}" defer></script>
+</section>
+</body>
+</html>

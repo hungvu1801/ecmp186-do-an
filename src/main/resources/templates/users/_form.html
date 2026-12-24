@@ -1,58 +1,76 @@
 <!DOCTYPE html>
 <html lang="vi" xmlns:th="http://www.thymeleaf.org">
 <body>
-<!-- Các ô nhập dùng chung cho add.html và edit.html; th:object="${user}" do trang cha khai báo -->
-<div th:fragment="fields">
+<!-- Form dùng chung cho add.html và edit.html theo phong cách Figma 2:4817 (giữ nguyên toàn bộ th:field) -->
+<div th:fragment="fields" class="form-section">
     <div class="flash flash-bad" th:if="${#fields.hasGlobalErrors()}">
         <p th:each="e : ${#fields.globalErrors()}" th:text="${e}"></p>
     </div>
-    <div class="fields">
-        <div>
-            <label for="fullName">Họ tên</label>
-            <input id="fullName" type="text" th:field="*{fullName}"
-                   th:classappend="${#fields.hasErrors('fullName')} ? ' is-invalid'" placeholder="VD: Nguyễn Văn A">
-            <div class="invalid" th:errors="*{fullName}"></div>
+
+    <div class="form-section">
+        <h2>Basic Information</h2>
+        <div class="fields">
+            <div>
+                <label for="fullName">Họ tên</label>
+                <input id="fullName" type="text" th:field="*{fullName}"
+                       th:classappend="${#fields.hasErrors('fullName')} ? ' is-invalid'"
+                       placeholder="VD: Nguyễn Văn A">
+                <div class="invalid" th:errors="*{fullName}"></div>
+            </div>
+            <div>
+                <label for="email">Email</label>
+                <input id="email" type="email" th:field="*{email}"
+                       th:classappend="${#fields.hasErrors('email')} ? ' is-invalid'"
+                       placeholder="VD: a@gmail.com">
+                <div class="invalid" th:errors="*{email}"></div>
+            </div>
+            <div>
+                <label for="birthDate">Ngày sinh</label>
+                <input id="birthDate" type="date" th:field="*{birthDate}"
+                       th:classappend="${#fields.hasErrors('birthDate')} ? ' is-invalid'">
+                <div class="invalid" th:errors="*{birthDate}"></div>
+            </div>
+            <div>
+                <label for="city">Thành phố</label>
+                <input id="city" type="text" th:field="*{city}" placeholder="VD: TP.HCM">
+            </div>
+            <div class="full">
+                <span class="field-label">Giới tính</span>
+                <div class="pill-group">
+                    <label class="pill-option" th:each="g : ${genders}">
+                        <input type="radio" th:field="*{gender}" th:value="${g}">
+                        <span th:text="${g.label}"></span>
+                    </label>
+                </div>
+                <div class="invalid" th:errors="*{gender}"></div>
+            </div>
         </div>
-        <div>
-            <label for="email">Email</label>
-            <input id="email" type="email" th:field="*{email}"
-                   th:classappend="${#fields.hasErrors('email')} ? ' is-invalid'" placeholder="VD: a@gmail.com">
-            <div class="invalid" th:errors="*{email}"></div>
+    </div>
+
+    <div class="form-section">
+        <div class="slots-head">
+            <h2>Mục tiêu kết nối</h2>
+            <img th:src="@{/img/edit-profile/info.svg}" width="20" height="20" alt="" title="Khóa ngoại goal_id">
         </div>
-        <div>
-            <label for="gender">Giới tính</label>
-            <select id="gender" th:field="*{gender}"
-                    th:classappend="${#fields.hasErrors('gender')} ? ' is-invalid'">
-                <option value="">-- Chọn --</option>
-                <option th:each="g : ${genders}" th:value="${g}" th:text="${g.label}"></option>
-            </select>
-            <div class="invalid" th:errors="*{gender}"></div>
+        <div class="goal-cards">
+            <label class="goal-card" th:each="g, stat : ${goals}">
+                <input type="radio" th:field="*{goalId}" th:value="${g.id}">
+                <span class="goal-card-body">
+                    <span class="goal-card-emoji"
+                          th:text="${stat.index == 0 ? '💘' : (stat.index == 1 ? '👋' : (stat.index == 2 ? '🤔' : (stat.index == 3 ? '✈️' : (stat.index == 4 ? '💍' : '🔥'))))}"></span>
+                    <span th:text="${g.name}"></span>
+                </span>
+            </label>
         </div>
-        <div>
-            <label for="birthDate">Ngày sinh</label>
-            <input id="birthDate" type="date" th:field="*{birthDate}"
-                   th:classappend="${#fields.hasErrors('birthDate')} ? ' is-invalid'">
-            <div class="invalid" th:errors="*{birthDate}"></div>
-        </div>
-        <div>
-            <label for="city">Thành phố</label>
-            <input id="city" type="text" th:field="*{city}" placeholder="VD: TP.HCM">
-        </div>
-        <div class="full">
-            <label for="goalId">Mục tiêu kết nối (khóa ngoại goal_id)</label>
-            <select id="goalId" th:field="*{goalId}"
-                    th:classappend="${#fields.hasErrors('goalId')} ? ' is-invalid'">
-                <option value="">-- Chọn mục tiêu --</option>
-                <option th:each="g : ${goals}" th:value="${g.id}" th:text="${g.name}"></option>
-            </select>
-            <div class="invalid" th:errors="*{goalId}"></div>
-        </div>
-        <div class="full">
-            <label for="bio">Giới thiệu bản thân</label>
-            <textarea id="bio" rows="3" th:field="*{bio}"
-                      th:classappend="${#fields.hasErrors('bio')} ? ' is-invalid'"></textarea>
-            <div class="invalid" th:errors="*{bio}"></div>
-        </div>
+        <div class="invalid" th:errors="*{goalId}"></div>
+    </div>
+
+    <div class="form-section">
+        <label for="bio">Giới thiệu bản thân</label>
+        <textarea id="bio" rows="3" th:field="*{bio}"
+                  th:classappend="${#fields.hasErrors('bio')} ? ' is-invalid'"
+                  placeholder="Chia sẻ ngắn gọn về sở thích và điều bạn đang tìm kiếm..."></textarea>
+        <div class="invalid" th:errors="*{bio}"></div>
     </div>
 </div>
 </body>
